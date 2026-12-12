@@ -63,6 +63,9 @@ jobs:
           cache-dependency-path: paymorevent/package-lock.json
       - name: 페이모먼트 정적 사이트 빌드
         working-directory: paymorevent
+        env:
+          # 저장소 이름이 바뀌어도 Pages 경로가 어긋나지 않게 배포 시점에 계산한다.
+          PAGE_BASE: /${{ github.event.repository.name }}/paymorevent/
         run: |
           npm ci
           npm run build

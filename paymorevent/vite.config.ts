@@ -9,7 +9,8 @@ import {attachRuleTerms} from './scripts/rule-terms.mjs';
 import {applyVerifiedCardRules, readVerifiedCardRules} from './scripts/verified-card-rules.mjs';
 import {buildIssuanceBadgeFile, ISSUANCE_BADGE_FILE} from './scripts/issuance-badges.mjs';
 
-const base = '/my-website/paymorevent/';
+// 배포 저장소 이름에 맞춰 Pages 경로를 계산한다(빌드 시 PAGE_BASE 주입).
+const base: string = ((globalThis as any).process?.env?.PAGE_BASE as string | undefined) ?? '/mr-sites/paymorevent/';
 
 // Serves (dev) and emits (build) card-list.json and card-search.json, derived
 // from data/catalog-snapshot.json. See scripts/card-list.mjs.

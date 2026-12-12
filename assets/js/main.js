@@ -166,7 +166,7 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) reloadIfStale(); }
 // 예전엔 오른쪽 아래 떠 있는 버튼이었으나 목록 숫자를 가려서 테마 버튼 옆으로 옮김.
 // 누르면 캐시를 건너뛰고 서버의 최신 데이터 파일을 다시 받아 지금 화면을 그대로 다시 그림.
 // 각 페이지는 "datarefresh" 이벤트를 받아 detail.tasks에 자기 작업(Promise)을 넣음.
-const RUN_URL = "https://github.com/uio412-source/my-website/actions/workflows/deploy.yml";
+const RUN_URL = "https://github.com/uio412-source/mr-sites/actions/workflows/deploy.yml";
 document.addEventListener("DOMContentLoaded", () => {
   if (isHotels || !document.querySelector(".site-header")) return;
   const fab = document.createElement("button");

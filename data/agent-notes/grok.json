@@ -306,7 +306,7 @@
       "status": "resolved",
       "reason": "공식으로 보이는 RSS 주소가 Cloudflare 보안 확인 403. 우회하지 않음",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "at": "2026-11-29",
@@ -314,7 +314,7 @@
       "status": "resolved",
       "reason": "공식으로 보이는 /service/rss, /service/rss/jirum, /service/board/jirum/rss가 404·400. 제3자 RSS 생성기는 쓰지 않음",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "at": "2026-11-29",
@@ -322,7 +322,7 @@
       "status": "resolved",
       "reason": "RSS는 HTTP 200이지만 robots.txt가 User-agent: * Disallow: / 이라 일반 수집기가 쓸 수 없다",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "at": "2026-11-29",
@@ -330,7 +330,7 @@
       "status": "resolved",
       "reason": "item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "at": "2026-11-29",
@@ -338,7 +338,7 @@
       "status": "resolved",
       "reason": "HTML·RSS 모두 HTTP 430(에펨코리아 보안 시스템). 원글 permalink를 공식 출처로 확인하지 못함",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "at": "2026-11-29",
@@ -346,7 +346,7 @@
       "status": "resolved",
       "reason": "HTML은 nginx 403. 공개 RSS(rss.php?id=ppomppu·ppomppu4)는 열림. 국내판 최근 15건은 식품·생활용품 위주였고, 해외판은 미국 주소·배대지·VPN 전제가 많아 제외. G마켓 전자기기 후보는 판매처 페이지가 403이라 최종가를 확인하지 못해 보류",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "at": "2026-11-29",
