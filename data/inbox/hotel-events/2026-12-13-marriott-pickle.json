@@ -1,0 +1,48 @@
+{
+  "type": "hotel-events",
+  "collectedAt": "2026-12-13",
+  "collector": "Pickle",
+  "events": [
+    {
+      "id": "marriott-ac-seoul-geumjeong-winter-date-2027",
+      "program": "marriott",
+      "brand": "AC 호텔 서울 금정",
+      "title": "AC 윈터 데이트 패키지",
+      "benefit": "부야베스·와인 2잔·오페라박물관 2매·서울랜드 2매·오후 2시 체크아웃",
+      "kind": "서울 패키지",
+      "register": false,
+      "stayFrom": "2026-12-01",
+      "stayTo": "2027-02-28",
+      "endsAt": "2027-02-28",
+      "bookBy": "2027-02-28",
+      "region": "서울·군포",
+      "points": [
+        "예약 2026-11-26~2027-02-28, 투숙 2026-12-01~2027-02-28",
+        "박당 부야베스·갈릭 바게트와 와인 2잔, 추가 메뉴 20% 할인(AC 키친)",
+        "투숙당 오페라박물관 입장권 2매(사용기한 2027-06-01), 디럭스룸 이상 서울랜드 입장권 2매",
+        "프리미어·디럭스·코너 AC 스위트 대상, 오후 2시 레이트 체크아웃"
+      ],
+      "url": "https://www.marriott.com/ko/offers/ac-winter-date-off-265669/selga-ac-hotel-seoul-geumjeong"
+    },
+    {
+      "id": "marriott-aloft-seoul-myeongdong-festive-melody-2027",
+      "program": "marriott",
+      "brand": "알로프트 서울 명동",
+      "title": "페스티브 인 명동 멜로디 에디션",
+      "benefit": "미디어 파사드 전망 객실·시그니처 스노우볼·식음 20% 할인·오후 1시 체크아웃",
+      "kind": "서울 패키지",
+      "register": false,
+      "stayFrom": "2026-11-07",
+      "stayTo": "2027-01-31",
+      "endsAt": "2027-01-31",
+      "bookBy": "2026-12-31",
+      "region": "서울",
+      "points": [
+        "예약 2026-10-23~2026-12-31, 투숙 2026-11-07~2027-01-31",
+        "신세계스퀘어 미디어 파사드 전망 객실, 시즌 한정 스노우볼 1개(건전지 2개 포함)",
+        "누크·W XYZ 바 식음 20% 할인, 오후 1시 레이트 체크아웃(일~목 체크아웃·객실 상황에 따라)"
+      ],
+      "url": "https://www.marriott.com/ko/offers/festive-in-myeongdong-melody-edition-off-259542/selmo-aloft-seoul-myeongdong"
+    }
+  ]
+}
