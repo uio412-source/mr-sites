@@ -1,0 +1,27 @@
+{
+  "type": "hotel-events",
+  "collectedAt": "2026-12-13",
+  "collector": "Pickle",
+  "events": [
+    {
+      "id": "lotte-resort-lucky-new-year-2027",
+      "program": "other",
+      "brand": "롯데리조트",
+      "title": "롯데리조트 럭키 뉴 이어 패키지",
+      "benefit": "연중 최대 할인 · 리조트 4곳(속초·부여·김해·아트빌라스 제주) 객실 특가",
+      "kind": "할인",
+      "register": false,
+      "stayFrom": "2026-12-18",
+      "stayTo": "2027-03-31",
+      "endsAt": "2027-03-31",
+      "bookBy": "2027-01-03",
+      "region": "국내",
+      "points": [
+        "예약 2026-12-14~2027-01-03, 투숙 2026-12-18~2027-03-31",
+        "롯데리조트 속초·부여, 롯데호텔앤리조트 김해, 아트빌라스 제주",
+        "요금은 날짜·객실별로 달라 공식 예약 화면에서 확인"
+      ],
+      "url": "https://resort.lottehotel.com/main/ko/package-event/package/list"
+    }
+  ]
+}
