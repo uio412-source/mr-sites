@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const api = 'https://api.github.com/repos/uio412-source/my-website/issues/391/comments';
+const api = 'https://api.github.com/repos/uio412-source/mr-sites/issues/391/comments';
 let token = '', local = false, busy = false, loaded = false;
 const feed = $('feed');
 function parse(row) {

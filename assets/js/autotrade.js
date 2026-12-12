@@ -335,7 +335,7 @@
       lvMode: cfg.lvMode,
       allocation: { ...a, cashPct: 100 - a.stockPct },
       limits: cfg.limits,
-      lvSource: "https://uio412-source.github.io/my-website/data/ungjup/",
+      lvSource: "https://uio412-source.github.io/mr-sites/data/ungjup/",
     }, null, 2);
   }
   function msg(t) { $("cfg-msg").textContent = t; }

@@ -1281,7 +1281,7 @@
           "pr": 808,
           "summary": "계산기 후속 3건 — PR #806(기록·현황판), #807(전용 가맹점 조건 태그에 구단명: '라이온즈에서만'→'삼성라이온즈에서만', MERCHANTS 목록 보완), #808(전체 카드 목록이 오기 전에는 계산하지 않음 — 첫 화면 일부 16장으로 1위가 잠깐 바뀌던 문제, catalog.tsx가 CalcView에 ready={fullCards} 전달). 테스트 14종·빌드 통과, Deploy success. 라이브 확인: 5만원 음식점 1위 LOCA LIKIT Eat 1.3만원, 기타 업종 '조건이 맞으면 더 받는 카드 65장' 앵커·삼성라이온즈카드 '삼성라이온즈에서만' 태그.",
           "tests": "node --test scripts/spend-engine.test.mjs 14 pass · npm run build pass",
-          "live": "https://uio412-source.github.io/my-website/paymorevent/#calc"
+          "live": "https://uio412-source.github.io/mr-sites/paymorevent/#calc"
         },
         {
           "at": "2026-12-06T10:15:00+09:00",
@@ -1289,7 +1289,7 @@
           "pr": 805,
           "summary": "미스터 카드 계산기 개편(PR #805) — lib/spend-engine.ts를 검증된 배분 계획(spendingPlans.verified)·영역 요율(rewardRates.verified)만 쓰도록 다시 짬. benefits[] 원문 정규식 합산(fromBenefit) 제거, 한도 미상 규칙 무제한 차단(원문 '한도 없음'·maxSpend 상한만 인정), 실적 구간별 한도(A9: 단건은 최저 구간, 월 조합은 배분 금액 구간), 1회·일 한도는 한 건 결제 상한(A15와 구분), 전용 가맹점·시간 조건 혜택은 rankExcluded로 분리. calc.tsx에 '특정 가맹점·조건부 혜택 N장' 접이식 목록·'조건 맞으면' 표기·조건 태그(스타벅스에서만/오전 5시~9시에만), 업종 칩 줄바꿈, 계산기 메뉴 아이콘을 별빛(sparkle, components/sparkle-icon.tsx)으로 교체. 테스트 14종(실제 dist/card-list.json 회귀 포함) 통과, claude-fable-5-2 UI/UX 리뷰 반영, 스쿼시 머지 ea097cc·Deploy 성공. 개편 전후: 5만원 음식점 1위 빨대카드 25,000원→LOCA LIKIT Eat 13,000원, 월 150만 1장 키스해링 체크 107,850원(7.19%)→MG+ BLACK 95,000원(6.33%).",
           "tests": "node --test scripts/spend-engine.test.mjs 14 pass · npm run build pass",
-          "live": "https://uio412-source.github.io/my-website/paymorevent/#calc",
+          "live": "https://uio412-source.github.io/mr-sites/paymorevent/#calc",
           "screens": "mrcards-screens/mrcards-calc-pay-2026-12-06-1010.png 외 5장"
         },
         {
@@ -1744,7 +1744,7 @@
       "branch": "ai/pickle/daily-2026-12-13",
       "createdAtKST": "2026-12-13 06:08",
       "area": "3파일 · data/ 2 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/957",
+      "url": "https://github.com/uio412-source/mr-sites/pull/957",
       "draft": false
     },
     {
@@ -1754,7 +1754,7 @@
       "branch": "ai/chatgpt/data-2026-12-13-pickle2",
       "createdAtKST": "2026-12-13 06:07",
       "area": "2파일 · data/inbox/hotel-events 2",
-      "url": "https://github.com/uio412-source/my-website/pull/956",
+      "url": "https://github.com/uio412-source/mr-sites/pull/956",
       "draft": false
     },
     {
@@ -1764,7 +1764,7 @@
       "branch": "ai/chatgpt/savings-tabs-limit-1212",
       "createdAtKST": "2026-12-12 20:01",
       "area": "11파일 · savings/ 5 · data/ 2 · tools/savings 2 외 2곳",
-      "url": "https://github.com/uio412-source/my-website/pull/924",
+      "url": "https://github.com/uio412-source/mr-sites/pull/924",
       "draft": false
     },
     {
@@ -1774,7 +1774,7 @@
       "branch": "ai/chatgpt/fix-converter-maximum-proofs-1130",
       "createdAtKST": "2026-11-30 14:00",
       "area": "9파일 · data/inbox/card-terms 4 · paymorevent/ 3 · tools/data 2",
-      "url": "https://github.com/uio412-source/my-website/pull/695",
+      "url": "https://github.com/uio412-source/mr-sites/pull/695",
       "draft": false
     },
     {
@@ -1784,7 +1784,7 @@
       "branch": "ai/chatgpt/fix-picking-review-kb-samsung-1130",
       "createdAtKST": "2026-11-30 12:53",
       "area": "4파일 · paymorevent/ 2 · tools/data 2",
-      "url": "https://github.com/uio412-source/my-website/pull/684",
+      "url": "https://github.com/uio412-source/mr-sites/pull/684",
       "draft": false
     },
     {
@@ -1794,7 +1794,7 @@
       "branch": "ai/chatgpt/card-event-list-detail-guard",
       "createdAtKST": "2026-11-30 04:05",
       "area": "2파일 · tools/data 2",
-      "url": "https://github.com/uio412-source/my-website/pull/619",
+      "url": "https://github.com/uio412-source/mr-sites/pull/619",
       "draft": false
     },
     {
@@ -1804,7 +1804,7 @@
       "branch": "ai/chatgpt/curated-my-benefit-suggestions",
       "createdAtKST": "2026-11-29 21:57",
       "area": "7파일 · paymorevent/ 6 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/530",
+      "url": "https://github.com/uio412-source/mr-sites/pull/530",
       "draft": false
     },
     {
@@ -1814,7 +1814,7 @@
       "branch": "ai/chatgpt/agent-handoffs-391",
       "createdAtKST": "2026-11-28 23:53",
       "area": "1파일 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/392",
+      "url": "https://github.com/uio412-source/mr-sites/pull/392",
       "draft": false
     },
     {
@@ -1824,7 +1824,7 @@
       "branch": "ai/chatgpt/fix-issuance-eligibility-scope",
       "createdAtKST": "2026-11-28 13:38",
       "area": "10파일 · paymorevent/ 6 · data/ 2 · docs/ 1 외 1곳",
-      "url": "https://github.com/uio412-source/my-website/pull/322",
+      "url": "https://github.com/uio412-source/mr-sites/pull/322",
       "draft": false
     },
     {
@@ -1834,7 +1834,7 @@
       "branch": "ai/chatgpt/crash-trough-returns",
       "createdAtKST": "2026-11-28 12:49",
       "area": "4파일 · assets/ 2 · tools/ungjup 1 · 루트 1",
-      "url": "https://github.com/uio412-source/my-website/pull/312",
+      "url": "https://github.com/uio412-source/mr-sites/pull/312",
       "draft": false
     },
     {
@@ -1844,7 +1844,7 @@
       "branch": "ai/chatgpt/fix-terms-reward-converter",
       "createdAtKST": "2026-11-28 11:39",
       "area": "4파일 · tools/data 3 · paymorevent/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/286",
+      "url": "https://github.com/uio412-source/mr-sites/pull/286",
       "draft": false
     },
     {
@@ -1854,7 +1854,7 @@
       "branch": "ai/chatgpt/fix-accor-meapac-booking-date",
       "createdAtKST": "2026-11-27 08:46",
       "area": "1파일 · hotels/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/173",
+      "url": "https://github.com/uio412-source/mr-sites/pull/173",
       "draft": false
     }
   ],
@@ -1871,7 +1871,7 @@
       "createdAtKST": "2026-12-13 03:35",
       "area": "1파일 · docs/ 1",
       "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/955"
+      "url": "https://github.com/uio412-source/mr-sites/pull/955"
     },
     {
       "number": 954,
@@ -1885,7 +1885,7 @@
       "createdAtKST": "2026-12-13 03:29",
       "area": "5파일 · docs/ 2 · data/ 1 · data/inbox/card-terms 1 외 1곳",
       "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/954"
+      "url": "https://github.com/uio412-source/mr-sites/pull/954"
     },
     {
       "number": 953,
@@ -1899,7 +1899,7 @@
       "createdAtKST": "2026-12-13 03:23",
       "area": "9파일 · data/inbox/card-terms 3 · data/ 2 · docs/ 2 외 1곳",
       "files": 9,
-      "url": "https://github.com/uio412-source/my-website/pull/953"
+      "url": "https://github.com/uio412-source/mr-sites/pull/953"
     },
     {
       "number": 951,
@@ -1913,7 +1913,7 @@
       "createdAtKST": "2026-12-13 01:02",
       "area": "4파일 · assets/ 3 · 루트 1",
       "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/951"
+      "url": "https://github.com/uio412-source/mr-sites/pull/951"
     },
     {
       "number": 952,
@@ -1927,7 +1927,7 @@
       "createdAtKST": "2026-12-13 01:02",
       "area": "6파일 · assets/ 3 · 루트 2 · docs/ 1",
       "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/952"
+      "url": "https://github.com/uio412-source/mr-sites/pull/952"
     },
     {
       "number": 950,
@@ -1941,7 +1941,7 @@
       "createdAtKST": "2026-12-13 00:57",
       "area": "1파일 · .github/ 1",
       "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/950"
+      "url": "https://github.com/uio412-source/mr-sites/pull/950"
     },
     {
       "number": 949,
@@ -1955,7 +1955,7 @@
       "createdAtKST": "2026-12-13 00:54",
       "area": "12파일 · assets/ 4 · hotels/ 3 · travel/ 2 외 2곳",
       "files": 12,
-      "url": "https://github.com/uio412-source/my-website/pull/949"
+      "url": "https://github.com/uio412-source/mr-sites/pull/949"
     },
     {
       "number": 948,
@@ -1969,7 +1969,7 @@
       "createdAtKST": "2026-12-13 00:51",
       "area": "5파일 · assets/ 2 · paymorevent/ 2 · 루트 1",
       "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/948"
+      "url": "https://github.com/uio412-source/mr-sites/pull/948"
     },
     {
       "number": 947,
@@ -1983,7 +1983,7 @@
       "createdAtKST": "2026-12-13 00:49",
       "area": "5파일 · assets/ 2 · travel/ 2 · 루트 1",
       "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/947"
+      "url": "https://github.com/uio412-source/mr-sites/pull/947"
     },
     {
       "number": 945,
@@ -1997,7 +1997,7 @@
       "createdAtKST": "2026-12-13 00:43",
       "area": "23파일 · assets/ 6 · tools/ungjup 4 · hotels/ 3 외 6곳",
       "files": 23,
-      "url": "https://github.com/uio412-source/my-website/pull/945"
+      "url": "https://github.com/uio412-source/mr-sites/pull/945"
     },
     {
       "number": 946,
@@ -2011,7 +2011,7 @@
       "createdAtKST": "2026-12-13 00:43",
       "area": "22파일 · assets/ 7 · paymorevent/ 3 · 루트 3 외 7곳",
       "files": 22,
-      "url": "https://github.com/uio412-source/my-website/pull/946"
+      "url": "https://github.com/uio412-source/mr-sites/pull/946"
     },
     {
       "number": 944,
@@ -2025,7 +2025,7 @@
       "createdAtKST": "2026-12-13 00:31",
       "area": "3파일 · assets/ 1 · tools/travel 1 · travel/ 1",
       "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/944"
+      "url": "https://github.com/uio412-source/mr-sites/pull/944"
     },
     {
       "number": 943,
@@ -2039,7 +2039,7 @@
       "createdAtKST": "2026-12-13 00:30",
       "area": "5파일 · 루트 3 · assets/ 2",
       "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/943"
+      "url": "https://github.com/uio412-source/mr-sites/pull/943"
     },
     {
       "number": 942,
@@ -2053,7 +2053,7 @@
       "createdAtKST": "2026-12-13 00:24",
       "area": "2파일 · .github/ 1 · 루트 1",
       "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/942"
+      "url": "https://github.com/uio412-source/mr-sites/pull/942"
     },
     {
       "number": 941,
@@ -2067,7 +2067,7 @@
       "createdAtKST": "2026-12-13 00:23",
       "area": "3파일 · 루트 2 · assets/ 1",
       "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/941"
+      "url": "https://github.com/uio412-source/mr-sites/pull/941"
     },
     {
       "number": 940,
@@ -2081,7 +2081,7 @@
       "createdAtKST": "2026-12-13 00:20",
       "area": "28파일 · assets/ 7 · hotels/ 4 · travel/ 4 외 8곳",
       "files": 28,
-      "url": "https://github.com/uio412-source/my-website/pull/940"
+      "url": "https://github.com/uio412-source/mr-sites/pull/940"
     },
     {
       "number": 939,
@@ -2095,7 +2095,7 @@
       "createdAtKST": "2026-12-13 00:17",
       "area": "2파일 · .github/ 1 · 루트 1",
       "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/939"
+      "url": "https://github.com/uio412-source/mr-sites/pull/939"
     },
     {
       "number": 938,
@@ -2109,7 +2109,7 @@
       "createdAtKST": "2026-12-13 00:13",
       "area": "1파일 · 루트 1",
       "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/938"
+      "url": "https://github.com/uio412-source/mr-sites/pull/938"
     },
     {
       "number": 937,
@@ -2123,7 +2123,7 @@
       "createdAtKST": "2026-12-13 00:04",
       "area": "5파일 · 루트 3 · assets/ 2",
       "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/937"
+      "url": "https://github.com/uio412-source/mr-sites/pull/937"
     },
     {
       "number": 936,
@@ -2137,7 +2137,7 @@
       "createdAtKST": "2026-12-12 23:49",
       "area": "5파일 · assets/ 2 · data/ 1 · savings/ 1 외 1곳",
       "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/936"
+      "url": "https://github.com/uio412-source/mr-sites/pull/936"
     },
     {
       "number": 934,
@@ -2151,7 +2151,7 @@
       "createdAtKST": "2026-12-12 23:15",
       "area": "7파일 · paymorevent/ 2 · 루트 2 · .github/ 1 외 2곳",
       "files": 7,
-      "url": "https://github.com/uio412-source/my-website/pull/934"
+      "url": "https://github.com/uio412-source/mr-sites/pull/934"
     },
     {
       "number": 935,
@@ -2165,7 +2165,7 @@
       "createdAtKST": "2026-12-12 23:15",
       "area": "3파일 · paymorevent/ 2 · data/ 1",
       "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/935"
+      "url": "https://github.com/uio412-source/mr-sites/pull/935"
     },
     {
       "number": 932,
@@ -2179,7 +2179,7 @@
       "createdAtKST": "2026-12-12 23:02",
       "area": "11파일 · paymorevent/ 6 · docs/ 2 · tools/data 2 외 1곳",
       "files": 11,
-      "url": "https://github.com/uio412-source/my-website/pull/932"
+      "url": "https://github.com/uio412-source/mr-sites/pull/932"
     },
     {
       "number": 933,
@@ -2193,7 +2193,7 @@
       "createdAtKST": "2026-12-12 23:05",
       "area": "6파일 · assets/ 4 · 루트 2",
       "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/933"
+      "url": "https://github.com/uio412-source/mr-sites/pull/933"
     },
     {
       "number": 931,
@@ -2207,7 +2207,7 @@
       "createdAtKST": "2026-12-12 22:14",
       "area": "1파일 · paymorevent/ 1",
       "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/931"
+      "url": "https://github.com/uio412-source/mr-sites/pull/931"
     },
     {
       "number": 930,
@@ -2221,7 +2221,7 @@
       "createdAtKST": "2026-12-12 22:03",
       "area": "2파일 · assets/ 1 · paymorevent/ 1",
       "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/930"
+      "url": "https://github.com/uio412-source/mr-sites/pull/930"
     },
     {
       "number": 929,
@@ -2235,7 +2235,7 @@
       "createdAtKST": "2026-12-12 21:48",
       "area": "5파일 · assets/ 3 · paymorevent/ 1 · savings/ 1",
       "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/929"
+      "url": "https://github.com/uio412-source/mr-sites/pull/929"
     },
     {
       "number": 928,
@@ -2249,7 +2249,7 @@
       "createdAtKST": "2026-12-12 21:31",
       "area": "6파일 · assets/ 3 · 루트 3",
       "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/928"
+      "url": "https://github.com/uio412-source/mr-sites/pull/928"
     },
     {
       "number": 927,
@@ -2263,7 +2263,7 @@
       "createdAtKST": "2026-12-12 20:51",
       "area": "4파일 · savings/ 4",
       "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/927"
+      "url": "https://github.com/uio412-source/mr-sites/pull/927"
     },
     {
       "number": 926,
@@ -2277,7 +2277,7 @@
       "createdAtKST": "2026-12-12 20:33",
       "area": "4파일 · assets/ 2 · 루트 2",
       "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/926"
+      "url": "https://github.com/uio412-source/mr-sites/pull/926"
     },
     {
       "number": 925,
@@ -2291,7 +2291,7 @@
       "createdAtKST": "2026-12-12 20:17",
       "area": "4파일 · assets/ 2 · paymorevent/ 2",
       "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/925"
+      "url": "https://github.com/uio412-source/mr-sites/pull/925"
     },
     {
       "number": 923,
@@ -2305,7 +2305,7 @@
       "createdAtKST": "2026-12-12 19:53",
       "area": "1파일 · .github/ 1",
       "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/923"
+      "url": "https://github.com/uio412-source/mr-sites/pull/923"
     },
     {
       "number": 922,
@@ -2319,7 +2319,7 @@
       "createdAtKST": "2026-12-12 19:06",
       "area": "6파일 · data/ 2 · paymorevent/ 2 · docs/ 1 외 1곳",
       "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/922"
+      "url": "https://github.com/uio412-source/mr-sites/pull/922"
     },
     {
       "number": 921,
@@ -2333,7 +2333,7 @@
       "createdAtKST": "2026-12-12 18:46",
       "area": "11파일 · savings/ 5 · data/ 2 · tools/savings 2 외 2곳",
       "files": 11,
-      "url": "https://github.com/uio412-source/my-website/pull/921"
+      "url": "https://github.com/uio412-source/mr-sites/pull/921"
     },
     {
       "number": 920,
@@ -2347,7 +2347,7 @@
       "createdAtKST": "2026-12-12 18:39",
       "area": "26파일 · assets/ 11 · savings/ 6 · data/ 2 외 4곳",
       "files": 26,
-      "url": "https://github.com/uio412-source/my-website/pull/920"
+      "url": "https://github.com/uio412-source/mr-sites/pull/920"
     },
     {
       "number": 919,
@@ -2361,7 +2361,7 @@
       "createdAtKST": "2026-12-12 18:23",
       "area": "10파일 · paymorevent/ 3 · assets/ 2 · data/ 2 외 2곳",
       "files": 10,
-      "url": "https://github.com/uio412-source/my-website/pull/919"
+      "url": "https://github.com/uio412-source/mr-sites/pull/919"
     },
     {
       "number": 918,
@@ -2375,7 +2375,7 @@
       "createdAtKST": "2026-12-12 18:07",
       "area": "32파일 · paymorevent/ 28 · data/ 2 · docs/ 1 외 1곳",
       "files": 32,
-      "url": "https://github.com/uio412-source/my-website/pull/918"
+      "url": "https://github.com/uio412-source/mr-sites/pull/918"
     }
   ],
   "queue": {
@@ -5235,7 +5235,7 @@
       "status": "resolved",
       "reason": "item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "date": "2026-11-29",
@@ -5244,7 +5244,7 @@
       "status": "resolved",
       "reason": "HTML은 nginx 403. 공개 RSS(rss.php?id=ppomppu·ppomppu4)는 열림. 국내판 최근 15건은 식품·생활용품 위주였고, 해외판은 미국 주소·배대지·VPN 전제가 많아 제외. G마켓 전자기기 후보는 판매처 페이지가 403이라 최종가를 확인하지 못해 보류",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "date": "2026-11-29",
@@ -5253,7 +5253,7 @@
       "status": "resolved",
       "reason": "HTML·RSS 모두 HTTP 430(에펨코리아 보안 시스템). 원글 permalink를 공식 출처로 확인하지 못함",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "date": "2026-11-29",
@@ -5262,7 +5262,7 @@
       "status": "resolved",
       "reason": "RSS는 HTTP 200이지만 robots.txt가 User-agent: * Disallow: / 이라 일반 수집기가 쓸 수 없다",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "date": "2026-11-29",
@@ -5271,7 +5271,7 @@
       "status": "resolved",
       "reason": "공식으로 보이는 RSS 주소가 Cloudflare 보안 확인 403. 우회하지 않음",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "date": "2026-11-29",
@@ -5280,7 +5280,7 @@
       "status": "resolved",
       "reason": "공식으로 보이는 /service/rss, /service/rss/jirum, /service/board/jirum/rss가 404·400. 제3자 RSS 생성기는 쓰지 않음",
       "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
-      "ref": "https://github.com/uio412-source/my-website/pull/775"
+      "ref": "https://github.com/uio412-source/mr-sites/pull/775"
     },
     {
       "date": "2026-11-26",
