@@ -7,7 +7,7 @@ import {CreditCard, Wallet} from 'lucide-react';
 import {readCardSummaries, readSearchableCards} from '@/pages/data';
 import type {Card, Offer} from '@/lib/catalog-types';
 import {SiteHeader, SiteFooter} from '@/components/customer-shell';
-import {CardArt, Chips, Empty, IssuerTile, SearchBox, Tabs, cardImage} from '@/components/mc-ui';
+import {CardArt, Chips, Empty, IssuerTile, SearchBox, SkeletonList, Tabs, cardImage} from '@/components/mc-ui';
 import {
   BENEFIT_KINDS, activeOffer, benefitKinds, bestPicking, cardFamilyKey, currentMonthOffer, dedupeOffers,
   formatPicking, groupCards, issuerGroup, offerApplies, rewardValue, visibleOffer,
@@ -99,10 +99,10 @@ export default function Catalog({initialCards, initialEvents, eventsLoading = fa
     <SiteHeader current={tab} onNav={id => go(id as Tab)}/>
     <main id="main-content" className="mc-main" tabIndex={-1}>
       <div className="mc-head"><h1>{SECTIONS[tab].title}</h1>{SECTIONS[tab].sub && <p>{SECTIONS[tab].sub}</p>}</div>
-      {loadFailed && <div className="mc-alert" role="status">전체 카드 목록을 불러오지 못했어요. <button type="button" onClick={() => { setLoadFailed(false); setAttempt(a => a + 1); }}>다시 불러오기</button></div>}
+      {loadFailed && <div className="mc-alert" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg><span>전체 카드 목록을 불러오지 못했어요.</span><button type="button" onClick={() => { setLoadFailed(false); setAttempt(a => a + 1); }}>다시 불러오기</button></div>}
       {tab === 'cards' && <CardsView cards={cards} events={events} onOpenCashback={() => go('cashback')}/>}
       {tab !== 'cards' && (eventsLoading && (tab === 'cashback' || tab === 'events')
-        ? <Empty title="이벤트를 불러오고 있어요…"/>
+        ? <SkeletonList label="이벤트를 불러오고 있어요…"/>
         : tab === 'cashback' ? <CashbackView events={events}/> : tab === 'mine' ? <MineView cards={cards} events={events} eventsLoading={eventsLoading} ready={fullCards}/> : tab === 'calc' ? <CalcView cards={cards} ready={fullCards}/> : <EventsView events={events} cards={cards}/>)}
     </main>
     <SiteFooter current={tab} onNav={id => go(id as Tab)}/>
@@ -243,8 +243,8 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
       <span className="mc-count">{filtered.length.toLocaleString('ko-KR')}<small>/{families.toLocaleString('ko-KR')}종</small></span>
       <div className="mc-list-tools">
         {hasRollingTicker && <button type="button" className="mc-ticker-toggle" aria-label="카드 특징 자막 일시정지" aria-pressed={tickersPaused} title={tickersPaused ? '카드 특징 자막 재생' : '카드 특징 자막 일시정지'} onClick={toggleTickers}>
-          {tickersPaused ? <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M5 3.5 12 8l-7 4.5z" fill="currentColor"/></svg>
-            : <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M6 4v8m4-8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>}
+          {tickersPaused ? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            : <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5v14M15 5v14"/></svg>}
         </button>}
         <select className="mc-select" aria-label="정렬" value={sort} onChange={e => setSort(e.target.value)}>
           <option value="best">{q ? '검색 정확도순' : '추천순'}</option><option value="picking">최대 피킹률 높은순</option>
@@ -403,7 +403,7 @@ function EventsView({events, cards}: {events: Offer[]; cards: Card[]}) {
       <button type="button" aria-controls="ep-mine" aria-expanded={showMine || !!mine} onClick={() => {
         if (mine) pickMine(null);
         else { setShowMine(!showMine); setMq(''); }
-      }}><CreditCard size={16}/>내 카드{mine && ' ×'}</button>
+      }}><CreditCard size={16} aria-hidden="true"/>내 카드{mine && ' ×'}</button>
     </div>
     <div className="mc-mine" id="ep-mine" hidden={!mine && !showMine}>
       {mine

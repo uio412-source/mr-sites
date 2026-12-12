@@ -1,44 +1,72 @@
+/* 큐레이션 — Apple iOS 26 Liquid Glass 에디토리얼 */
 .cu { outline: none; overflow-wrap: anywhere; }
-.cu .mc-head { margin-bottom: 22px; }
-.cu-feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 22px; }
-.cu-tile { color: var(--mc-text); text-decoration: none; }
-.cu-tile > div { overflow: hidden; border-radius: 14px; background: var(--mc-bg-alt); }
+.cu .mc-head { margin-bottom: 24px; }
+.cu-feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; }
+.cu-tile {
+  display: flex; flex-direction: column; padding: 12px 12px 18px;
+  border-radius: 22px; border: 1px solid var(--mc-glass-border);
+  background: var(--mc-glass); backdrop-filter: var(--mc-blur); -webkit-backdrop-filter: var(--mc-blur);
+  box-shadow: var(--mc-shadow-sm);
+  color: var(--mc-text); text-decoration: none;
+  transition: transform 200ms var(--mc-ease), box-shadow 200ms var(--mc-ease), background 200ms var(--mc-ease);
+}
+.cu-tile > div { overflow: hidden; border-radius: 16px; background: var(--mc-glass-subtle); }
 .cu-tile img, .cu-story header img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .cu-tile span, .cu-story header span { display: block; color: var(--mc-primary); font-weight: 700; font-size: .8rem; }
-.cu-tile span { margin: 14px 0 4px; }
-.cu-tile h2 { font-size: 1.18rem; line-height: 1.4; letter-spacing: -.035em; text-wrap: balance; }
-.cu a:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 4px; }
+.cu-tile span { margin: 14px 4px 4px; }
+.cu-tile h2 { margin: 0 4px; font-size: 1.12rem; line-height: 1.4; letter-spacing: -.025em; text-wrap: balance; font-weight: 800; }
 @media (hover: hover) {
+  .cu-tile:hover { transform: translateY(-3px); background: var(--mc-glass-hover); box-shadow: var(--mc-shadow-hover); }
   .cu-tile:hover h2, .cu-back:hover { color: var(--mc-primary); }
 }
+.cu-tile:active { transform: scale(0.98); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .cu-tile img { transition: transform .35s ease; }
+  .cu-tile img { transition: transform .38s var(--mc-ease); }
   .cu-tile:hover img { transform: scale(1.035); }
 }
-.cu-back { display: inline-flex; gap: 7px; align-items: center; min-height: 42px; color: var(--mc-muted); font-size: .88rem; font-weight: 600; text-decoration: none; }
-.cu-story header { display: grid; grid-template-columns: 1fr 45%; gap: 7%; align-items: center; margin: 18px 0 52px; }
-.cu-story h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.24; letter-spacing: -.055em; text-wrap: balance; margin: 14px 0 20px; }
-.cu-story header p { font-size: 1.1rem; line-height: 1.75; }
-.cu-story time { display: block; margin-top: 22px; color: var(--mc-muted); font-size: .82rem; }
-.cu-story img { border-radius: 16px; }
-.cu-copy { max-width: 660px; margin: 0 auto; }
-.cu-copy section { margin-bottom: 36px; }
-.cu-copy img { width: 100%; margin: 0 0 30px; }
-.cu-copy h2 { font-size: 1.38rem; line-height: 1.4; letter-spacing: -.035em; margin-bottom: 10px; }
-.cu-copy p { white-space: pre-line; font-size: 1.07rem; line-height: 1.95; letter-spacing: -.012em; }
-.cu-copy .mc-btn { min-height: 46px; }
-.cu-copy .cu-back { display: flex; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--mc-border); }
+.cu-back {
+  display: inline-flex; gap: 7px; align-items: center; min-height: 44px; padding: 0 12px 0 4px; border-radius: 999px;
+  color: var(--mc-muted); font-size: .88rem; font-weight: 700; text-decoration: none;
+  transition: color var(--mc-dur) var(--mc-ease), background var(--mc-dur) var(--mc-ease);
+}
+@media (hover: hover) { .cu-back:hover { background: var(--mc-glass-subtle); } }
+.cu-story header {
+  display: grid; grid-template-columns: 1fr 44%; gap: 36px; align-items: center;
+  margin: 16px 0 44px; padding: 28px; border-radius: 26px;
+  border: 1px solid var(--mc-glass-border); background: var(--mc-glass);
+  backdrop-filter: var(--mc-blur); -webkit-backdrop-filter: var(--mc-blur);
+  box-shadow: var(--mc-shadow-md);
+}
+.cu-story h1 { font-size: clamp(1.85rem, 3.8vw, 2.8rem); line-height: 1.24; letter-spacing: -.035em; text-wrap: balance; margin: 12px 0 18px; }
+.cu-story header p { font-size: 1.05rem; line-height: 1.65; color: var(--mc-muted); }
+.cu-story time { display: block; margin-top: 20px; color: var(--mc-muted); font-size: .82rem; font-weight: 600; }
+.cu-story img { border-radius: 18px; box-shadow: var(--mc-shadow-sm); }
+.cu-copy {
+  max-width: 700px; margin: 0 auto; padding: 28px 32px; border-radius: 26px;
+  border: 1px solid var(--mc-glass-border); background: var(--mc-glass);
+  backdrop-filter: var(--mc-blur); -webkit-backdrop-filter: var(--mc-blur);
+  box-shadow: var(--mc-shadow-md);
+}
+.cu-copy section { margin-bottom: 34px; }
+.cu-copy img { width: 100%; margin: 0 0 26px; border-radius: 18px; }
+.cu-copy h2 { font-size: 1.32rem; line-height: 1.38; letter-spacing: -.025em; margin-bottom: 10px; }
+.cu-copy p { white-space: pre-line; font-size: 1.02rem; line-height: 1.85; letter-spacing: -.01em; }
+.cu-copy .mc-btn { min-height: 48px; padding: 10px 20px; }
+.cu-copy .cu-back { display: flex; margin-top: 36px; padding-top: 20px; border-radius: 0; border-top: 1px solid var(--mc-hairline); }
+
 @media (max-width: 720px) {
   .cu .mc-head { margin-bottom: 16px; }
-  .cu-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-  .cu-tile > div { border-radius: 10px; }
-  .cu-tile span { margin: 9px 0 3px; font-size: .73rem; }
-  .cu-tile h2 { font-size: .97rem; }
-  .cu-story header { display: block; margin: 16px 0 32px; }
-  .cu-story header img { margin: 24px auto 0; max-width: 460px; }
-  .cu-story h1 { font-size: 1.95rem; margin: 8px 0 14px; }
+  .cu-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cu-tile { padding: 8px 8px 14px; border-radius: 18px; }
+  .cu-tile > div { border-radius: 12px; }
+  .cu-tile span { margin: 10px 2px 3px; font-size: .74rem; }
+  .cu-tile h2 { margin: 0 2px; font-size: .95rem; }
+  .cu-story header { display: block; margin: 14px 0 24px; padding: 20px; border-radius: 22px; }
+  .cu-story header img { margin: 20px auto 0; max-width: 440px; }
+  .cu-story h1 { font-size: 1.65rem; margin: 8px 0 12px; }
   .cu-story time { margin-top: 14px; }
-  .cu-story header p, .cu-copy p { font-size: 1rem; }
-  .cu-copy h2 { font-size: 1.24rem; }
+  .cu-story header p, .cu-copy p { font-size: .98rem; }
+  .cu-copy { padding: 20px 18px; border-radius: 22px; }
+  .cu-copy h2 { font-size: 1.18rem; }
   .cu-copy .mc-btn { width: 100%; justify-content: center; }
 }

@@ -3,7 +3,7 @@
 import {useDeferredValue, useEffect, useMemo, useState} from 'react';
 import {CircleCheck, Gift, Minus, Plus, Ticket, Trash2} from 'lucide-react';
 import type {Card, Offer} from '@/lib/catalog-types';
-import {CardArt, Empty, SearchBox, cardImage} from '@/components/mc-ui';
+import {CardArt, Empty, SearchBox, SkeletonList, cardImage} from '@/components/mc-ui';
 import {cardFamilyKey, eventPath, groupCards, issuerGroup} from '@/lib/catalog-model';
 import {ClaimView} from './claim';
 import {FIELD_ICON, nameOf} from './mine-labels';
@@ -28,7 +28,9 @@ export function MineToggle({id, family}: {id: string; family: string[]}) {
     if (!toggleMine(id)) setFull(true);
   };
   return <button type="button" className="mc-btn my-toggle" aria-pressed={on} onClick={toggle}>
-    {full ? `최대 ${MINE_MAX}장` : on ? '내 카드 ✓' : '+ 내 카드'}
+    {full ? `최대 ${MINE_MAX}장` : on
+      ? <><CircleCheck aria-hidden="true"/>내 카드</>
+      : <><Plus aria-hidden="true"/>내 카드</>}
   </button>;
 }
 
@@ -59,7 +61,7 @@ export function MineView({cards, events, eventsLoading, ready}: {cards: Card[]; 
 
   const added = (id: string) => setOpen(o => { const n = [...new Set([...o, id])]; writeOpen(n); return n; });
 
-  if (!ready && ids.length && !mine.length) return <Empty title="내 카드를 불러오고 있어요…"/>;
+  if (!ready && ids.length && !mine.length) return <SkeletonList rows={3} label="내 카드를 불러오고 있어요…"/>;
   return <>
     <div className="cl-tabs" role="group" aria-label="내 혜택 보기">
       <button type="button" aria-pressed={view === 'claim'} onClick={() => setView('claim')}><Gift aria-hidden/>받을 혜택</button>
@@ -72,7 +74,7 @@ export function MineView({cards, events, eventsLoading, ready}: {cards: Card[]; 
     <AddCard cards={cards} mine={mine} ready={ready} onAdd={added}/>
     {mine.length > 0 && (view === 'claim'
       ? <ClaimView mine={mine} matches={matches} eventsLoading={eventsLoading}/>
-      : eventsLoading ? <Empty title="이벤트를 불러오고 있어요…"/>
+      : eventsLoading ? <SkeletonList rows={4} label="이벤트를 불러오고 있어요…"/>
       : groups.map(({c, list}) => <CardGroup key={c.id} card={c} list={list} open={open.includes(c.id)} onToggle={() => toggle(c.id)}/>))}
     {mine.length > 0 && <p className="mc-note my-foot">등록한 카드는 이 브라우저에만 저장돼요.</p>}
   </>;

@@ -1,5 +1,5 @@
 // Mr. Cards 공통 화면 조각 (Mr. Stocks·Hotels와 같은 타일·칩·행 모양)
-import {useState} from 'react';
+import {useState, type ReactNode} from 'react';
 import images from '@/data/card-images.json';
 import {assetPath} from '@/lib/site-path';
 import {issuerTile} from '@/lib/mc-text';
@@ -46,22 +46,47 @@ export function Chips<T extends string>({items, value, onChange, label, multi, i
   </div>;
 }
 
-export function Tabs<T extends string>({items, value, onChange, label}: {items: {value: T; label: string; count?: number}[]; value: T; onChange: (v: T) => void; label: string}) {
+export function Tabs<T extends string>({items, value, onChange, label}: {items: {value: T; label: string; count?: number; icon?: ReactNode}[]; value: T; onChange: (v: T) => void; label: string}) {
   return <div className="mc-tabs" role="tablist" aria-label={label}>
     {items.map(it => <button key={it.value} type="button" role="tab" aria-selected={value === it.value} onClick={() => onChange(it.value)}>
-      {it.label}{it.count !== undefined && <span>{it.count.toLocaleString('ko-KR')}</span>}
+      {it.icon && <span className="mc-tab-ico" aria-hidden="true">{it.icon}</span>}{it.label}{it.count !== undefined && <span>{it.count.toLocaleString('ko-KR')}</span>}
     </button>)}
   </div>;
 }
 
 export function SearchBox({value, onChange, placeholder}: {value: string; onChange: (v: string) => void; placeholder: string}) {
   return <label className="mc-search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input type="search" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} autoComplete="off"/>
-    {value && <button type="button" aria-label="검색어 지우기" onClick={() => onChange('')}>×</button>}
+    {value && <button type="button" aria-label="검색어 지우기" onClick={() => onChange('')}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>}
   </label>;
 }
 
-export function Empty({title, action}: {title: string; action?: {label: string; onClick: () => void}}) {
-  return <div className="mc-empty"><p>{title}</p>{action && <button type="button" className="mc-btn" onClick={action.onClick}>{action.label}</button>}</div>;
+export function Empty({title, action, kind = 'empty'}: {title: string; action?: {label: string; onClick: () => void}; kind?: 'empty' | 'error'}) {
+  return <div className={'mc-empty' + (kind === 'error' ? ' is-error' : '')} role={kind === 'error' ? 'alert' : 'status'}>
+    <span className="mc-empty-ico" aria-hidden="true">
+      {kind === 'error'
+        ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>
+        : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>}
+    </span>
+    <p>{title}</p>
+    {action && <button type="button" className="mc-btn" onClick={action.onClick}>{action.label}</button>}
+  </div>;
+}
+
+export function SkeletonList({rows = 5, label = '불러오는 중…'}: {rows?: number; label?: string}) {
+  return <div className="mc-skel-list" role="status" aria-busy="true" aria-label={label}>
+    <span className="mc-sr">{label}</span>
+    {Array.from({length: rows}, (_, i) => <div key={i} className="mc-skel-row" aria-hidden="true">
+      <span className="mc-skel-box mc-skel-art"/>
+      <span className="mc-skel-lines">
+        <span className="mc-skel-box mc-skel-line sm"/>
+        <span className="mc-skel-box mc-skel-line lg"/>
+        <span className="mc-skel-box mc-skel-line"/>
+      </span>
+      <span className="mc-skel-box mc-skel-pill"/>
+    </div>)}
+  </div>;
 }

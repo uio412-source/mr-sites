@@ -6,7 +6,7 @@ import type {SVGProps} from 'react';
  * 평소에는 다른 메뉴처럼 외곽선, 지금 보고 있는 탭(aria-current="page")에서는 채웁니다.
  */
 export function SparkleStar({className, ...props}: SVGProps<SVGSVGElement>) {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinejoin="round"
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"
     aria-hidden="true" className={className ? `sparkle-star ${className}` : 'sparkle-star'} {...props}>
     <path d="M12 1.9Q14.2 9.8 22.1 12Q14.2 14.2 12 22.1Q9.8 14.2 1.9 12Q9.8 9.8 12 1.9Z"/>
   </svg>;

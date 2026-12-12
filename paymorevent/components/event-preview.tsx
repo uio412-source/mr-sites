@@ -43,7 +43,7 @@ export function EventPreview({o, open, onToggle}: {o: Offer; open: boolean; onTo
         </span>
       </a>
       <button className="ep-toggle" type="button" aria-expanded={open} aria-controls={id}
-        aria-label={`${v.title} 요약 ${open ? '접기' : '펼치기'}`} onClick={onToggle}><ChevronDown size={19}/></button>
+        aria-label={`${v.title} 요약 ${open ? '접기' : '펼치기'}`} onClick={onToggle}><ChevronDown size={19} aria-hidden="true"/></button>
     </div>
     <div id={id} hidden={!open}>
       {open && <div className="ep-summary">

@@ -4,7 +4,7 @@ import {useMemo, useState} from 'react';
 import {X} from 'lucide-react';
 import type {Card, Offer} from '@/lib/catalog-types';
 import {FIELD_ICON, nameOf} from './mine-labels';
-import {CardArt, Empty} from '@/components/mc-ui';
+import {CardArt, Empty, SkeletonList} from '@/components/mc-ui';
 import {eventPath} from '@/lib/catalog-model';
 import {claimOf, namedTarget, type Claim, type ClaimKind} from '@/lib/claimable';
 import {customerLines} from '@/lib/customer-copy';
@@ -39,7 +39,7 @@ export function ClaimView({mine, matches, eventsLoading}: {mine: Card[]; matches
       <CardArt card={c}/><span>{nameOf(c)}</span>
       <button type="button" aria-label={`${nameOf(c)} 빼기`} onClick={() => toggleMine(c.id)}><X aria-hidden="true"/></button>
     </li>)}</ul>
-    {eventsLoading ? <Empty title="이벤트를 불러오고 있어요…"/>
+    {eventsLoading ? <SkeletonList rows={4} label="이벤트를 불러오고 있어요…"/>
       : rows.length ? <>
         {rows.every(r => r.claim.kind === 'check') && <Empty title="지금 확인된 혜택이 없어요. 이 카드사 이벤트는 다시 확인하고 있어요."/>}
         {GROUPS.map(g => <ClaimGroup key={g.kind} {...g} rows={rows.filter(r => r.claim.kind === g.kind)} many={mine.length > 1}/>)}

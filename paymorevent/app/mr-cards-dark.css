@@ -1,6 +1,59 @@
-/* 자동 생성 파일 — 직접 고치지 말고 `npm run theme`을 실행하세요. (scripts/dark-theme.mjs) */
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--mc-bg:#11151c;--mc-bg-alt:#181e27;--mc-text:#e8ecf2;--mc-muted:#9aa4b4;--mc-primary:#5b85ff;--mc-primary-dark:#87a6ff;--mc-border:#2a3240;--mc-blue:#3987e5;--mc-orange:#d95926;--mc-green:#199e70;--mc-yellow:#c98500;--mc-pink:#f06292;--mc-purple:#9085e9;--mc-up:#ff6b6b;--mc-on-primary:#11151c;color-scheme:dark;}}
-:root[data-theme="dark"]{--mc-bg:#11151c;--mc-bg-alt:#181e27;--mc-text:#e8ecf2;--mc-muted:#9aa4b4;--mc-primary:#5b85ff;--mc-primary-dark:#87a6ff;--mc-border:#2a3240;--mc-blue:#3987e5;--mc-orange:#d95926;--mc-green:#199e70;--mc-yellow:#c98500;--mc-pink:#f06292;--mc-purple:#9085e9;--mc-up:#ff6b6b;--mc-on-primary:#11151c;color-scheme:dark;}
-/* 카드사·결제 브랜드 로고는 검은 글자가 많아 다크 모드에서 흰 바탕을 깔아 줌 */
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(img[src*="/issuers/"],img[src*="/brands/"]){background:#fff;border-radius:4px;box-shadow:0 0 0 3px #fff}}
-:root[data-theme="dark"] :is(img[src*="/issuers/"],img[src*="/brands/"]){background:#fff;border-radius:4px;box-shadow:0 0 0 3px #fff}
+/* Mr. Cards 다크 모드 토큰 — Apple iOS 26 Liquid Glass (WCAG AA 4.5:1+ 검증)
+   주의: scripts/dark-theme.mjs를 다시 실행하면 덮어써지므로 실행 전 확인하세요. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --mc-bg: #141a26;
+    --mc-bg-alt: rgba(255, 255, 255, 0.06);
+    --mc-text: #f2f5fa;
+    --mc-muted: #a0aec0;
+    --mc-primary: #58a6ff;
+    --mc-primary-dark: #8cc2ff;
+    --mc-border: rgba(255, 255, 255, 0.14);
+    --mc-success: #3dd68c;
+    --mc-warn: #f5b83d;
+    --mc-danger: #ff7272;
+    --mc-blue: #58a6ff;
+    --mc-orange: #ff9b5e;
+    --mc-green: #3dd68c;
+    --mc-yellow: #f5b83d;
+    --mc-pink: #ff75a8;
+    --mc-purple: #a89dff;
+    --mc-up: #ff7272;
+    --mc-on-primary: #08111f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --mc-bg: #141a26;
+  --mc-bg-alt: rgba(255, 255, 255, 0.06);
+  --mc-text: #f2f5fa;
+  --mc-muted: #a0aec0;
+  --mc-primary: #58a6ff;
+  --mc-primary-dark: #8cc2ff;
+  --mc-border: rgba(255, 255, 255, 0.14);
+  --mc-success: #3dd68c;
+  --mc-warn: #f5b83d;
+  --mc-danger: #ff7272;
+  --mc-blue: #58a6ff;
+  --mc-orange: #ff9b5e;
+  --mc-green: #3dd68c;
+  --mc-yellow: #f5b83d;
+  --mc-pink: #ff75a8;
+  --mc-purple: #a89dff;
+  --mc-up: #ff7272;
+  --mc-on-primary: #08111f;
+  color-scheme: dark;
+}
+/* 카드사·결제 브랜드 로고는 검은 글자가 많아 다크 모드에서 부드러운 흰 필 바탕을 깔아 줌 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(img[src*="/issuers/"], img[src*="/brands/"]) {
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 6px;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.94);
+  }
+}
+:root[data-theme="dark"] :is(img[src*="/issuers/"], img[src*="/brands/"]) {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 6px;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.94);
+}

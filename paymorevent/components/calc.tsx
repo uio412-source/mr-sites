@@ -4,7 +4,7 @@
 import {lazy, Suspense, useCallback, useDeferredValue, useMemo, useRef, useState} from 'react';
 import {ChartColumn, ChevronRight, Copy, CreditCard, FileSpreadsheet, Share2, Sparkles} from 'lucide-react';
 import type {Card} from '@/lib/catalog-types';
-import {CardArt, Chips, Empty} from '@/components/mc-ui';
+import {CardArt, Chips, Empty, SkeletonList} from '@/components/mc-ui';
 import {WalletButton} from '@/components/wallet-toggle';
 import {cardPath} from '@/lib/card-presentation';
 import {MINE_KEY, useStoredIds} from '@/lib/my-cards';
@@ -42,7 +42,7 @@ export function CalcView({cards, ready = true}: {cards: Card[]; ready?: boolean}
   const [view, setView] = useState<'pay' | 'plan'>('pay');
   // 첫 화면용 카드 일부만 받은 상태에서 계산하면 1위가 잠깐 바뀌므로, 전체 목록이 오면 계산합니다.
   if (!ready) return <div className="cl">
-    <Empty title="카드 목록을 불러오고 있어요. 잠시만 기다려 주세요."/>
+    <SkeletonList rows={4} label="카드 목록을 불러오고 있어요. 잠시만 기다려 주세요."/>
   </div>;
   return <div className="cl">
     <div className="cl-tabs" role="group" aria-label="계산기 종류">
@@ -129,7 +129,7 @@ export function PayCalc({cards}: {cards: Card[]}) {
               setExcludedOpen(true);
               document.getElementById('cl-specific')?.scrollIntoView({block: 'nearest', behavior: 'smooth'});
             }}>
-              조건이 맞으면 더 받는 카드 {excluded.length}장 <span aria-hidden="true">↓</span>
+              조건이 맞으면 더 받는 카드 {excluded.length}장 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>}
             <Assumptions/>
             <ul className="cl-rows">

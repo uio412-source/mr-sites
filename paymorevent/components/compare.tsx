@@ -22,7 +22,9 @@ export function CompareToggle({id, compact}: {id: string; compact?: boolean}) {
   useEffect(() => { if (!full) return; const t = setTimeout(() => setFull(false), 1800); return () => clearTimeout(t); }, [full]);
   return <button type="button" className={'mc-cmp' + (compact ? ' compact' : ' mc-btn')} aria-pressed={on}
     onClick={e => { e.preventDefault(); e.stopPropagation(); if (!toggleCompare(id)) setFull(true); }}>
-    {full ? `최대 ${COMPARE_MAX}장` : on ? (compact ? '비교 ✓' : '비교함에 담김 ✓') : (compact ? '+ 비교' : '+ 비교 담기')}
+    {full ? `최대 ${COMPARE_MAX}장` : on
+      ? <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5 9.5-10"/></svg>{compact ? '비교' : '비교함에 담김'}</>
+      : <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{compact ? '비교' : '비교 담기'}</>}
   </button>;
 }
 
@@ -167,7 +169,7 @@ function CompareSheet({cards, catalog, events, onClose}: {cards: Card[]; catalog
   }
   return <dialog ref={ref} className="mc-sheet" aria-label="카드 비교" onClose={onClose} onClick={e => { if (e.target === ref.current) ref.current?.close(); }}>
     <div className="mc-sheet-in">
-      <header className="mc-sheet-head"><h2>카드 비교 <span>{info.length}장</span></h2><button type="button" className="mc-x" aria-label="닫기" onClick={() => ref.current?.close()}>×</button></header>
+      <header className="mc-sheet-head"><h2>카드 비교 <span>{info.length}장</span></h2><button type="button" className="mc-x" aria-label="닫기" onClick={() => ref.current?.close()}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></header>
       <div className="mc-sheet-body">
         <table className="cd-t mc-cmpt" data-n={info.length}>
           <thead><tr><th scope="col">비교 항목</th>{info.map(({c, detail}) => <th key={c.id} scope="col">

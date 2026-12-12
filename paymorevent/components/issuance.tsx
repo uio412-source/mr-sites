@@ -7,7 +7,7 @@ import {
   EMPTY_PROFILE, PROFILE_ISSUERS, VERDICT_ORDER, isProfileEmpty, issuerKey, judge, loadProfiles, midDate,
   ruleLine, saveProfiles, shortDate,
 } from '@/lib/issuance-events';
-import {Chips, Empty, IssuerTile, SearchBox, Tabs} from '@/components/mc-ui';
+import {Chips, Empty, IssuerTile, SearchBox, SkeletonList, Tabs} from '@/components/mc-ui';
 import {today, won, ymd} from '@/lib/mc-text';
 
 type VerdictTab = 'all' | 'ok' | 'target' | 'wait';
@@ -68,8 +68,8 @@ export function IssuanceView({onCount}: {onCount?: (n: number) => void}) {
   useEffect(() => { onCount?.(counts.ok ?? 0); }, [counts.ok, onCount]);
   const filled = PROFILE_ISSUERS.filter(n => profiles[n] && !isProfileEmpty(profiles[n])).length;
 
-  if (failed) return <Empty title="발급 이벤트를 불러오지 못했어요. 새로고침해 주세요."/>;
-  if (!data) return <Empty title="발급 이벤트를 불러오고 있어요…"/>;
+  if (failed) return <Empty kind="error" title="발급 이벤트를 불러오지 못했어요. 새로고침해 주세요."/>;
+  if (!data) return <SkeletonList label="발급 이벤트를 불러오고 있어요…"/>;
 
   return <>
     <section className="is-panel" aria-label="카드사별 내 상태 입력">
@@ -80,7 +80,9 @@ export function IssuanceView({onCount}: {onCount?: (n: number) => void}) {
           <small>{filled ? `${filled}곳 입력됨` : '입력하면 참여 가능한 이벤트만 골라 드려요'}</small>
         </div>
         <span className="is-panel-note">{panelOpen ? '접기' : (filled ? '고치기' : '입력하기')}</span>
-        <i className="is-panel-caret" aria-hidden="true"/>
+        <span className="is-panel-caret" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
       </button>
       {panelOpen && <div id="is-panel-body">
       <div className="is-p-list">
@@ -143,9 +145,9 @@ export function IssuanceView({onCount}: {onCount?: (n: number) => void}) {
     <div className="is-bar">
       <Tabs label="참여 가능" items={[
         {value: 'all', label: '전체', count: rows.length},
-        {value: 'ok', label: '✅ 참여 가능', count: counts.ok ?? 0},
-        {value: 'target', label: '⚠️ 대상카드', count: counts.target ?? 0},
-        {value: 'wait', label: '⏳ 대기', count: counts.wait ?? 0},
+        {value: 'ok', label: '참여 가능', icon: <VerdictIcon status="ok"/>, count: counts.ok ?? 0},
+        {value: 'target', label: '대상카드', icon: <VerdictIcon status="target"/>, count: counts.target ?? 0},
+        {value: 'wait', label: '대기', icon: <VerdictIcon status="wait"/>, count: counts.wait ?? 0},
       ]} value={only} onChange={v => setOnly(v as VerdictTab)}/>
       <SearchBox value={q} onChange={setQ} placeholder="카드·이벤트 검색"/>
     </div>
@@ -187,7 +189,7 @@ function Row({e, v}: {e: IssuanceEvent; v: ReturnType<typeof judge>}) {
       </span>}
     </span>
     <span className="is-c-verdict" role="cell" data-label="참여 가능">
-      <span className={'is-badge s-' + v.status}>{ICON[v.status]}{v.label}</span>
+      <span className={'is-badge s-' + v.status}><VerdictIcon status={v.status}/>{v.label}</span>
       {v.status === 'wait' && v.from && <small>{shortDate(v.from)}부터{v.days !== undefined ? ` (D-${v.days})` : ''}</small>}
       {v.status === 'blocked' && v.reasons.length > 0 && <small>{v.reasons[0]}</small>}
       {v.status === 'unknown' && v.missing?.length ? <small>{v.missing.join('·')} 입력</small> : null}
@@ -197,7 +199,14 @@ function Row({e, v}: {e: IssuanceEvent; v: ReturnType<typeof judge>}) {
   </div>;
 }
 
-const ICON: Record<string, string> = {ok: '✅ ', target: '⚠️ ', wait: '⏳ ', blocked: '❌ ', unknown: '⚪ '};
+function VerdictIcon({status}: {status: string}) {
+  const props = {viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true};
+  if (status === 'ok') return <svg {...props}><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5.2"/></svg>;
+  if (status === 'target') return <svg {...props}><path d="M12 3.5 21 19.5H3Z"/><path d="M12 10v4M12 17h.01"/></svg>;
+  if (status === 'wait') return <svg {...props}><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>;
+  if (status === 'blocked') return <svg {...props}><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>;
+  return <svg {...props}><circle cx="12" cy="12" r="8"/></svg>;
+}
 
 function summaryOf(p: IssuerProfile): string {
   const parts: string[] = [];

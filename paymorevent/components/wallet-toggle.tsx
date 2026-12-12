@@ -16,12 +16,14 @@ export function WalletButton({id, family, compact = false, label}: {id: string; 
     }
     if (!toggleMine(id)) setFull(true);
   };
-  const text = full ? `최대 ${MINE_MAX}장` : on ? (label ? `${label} ✓` : '내 카드 ✓') : (label ? `+ ${label}` : '+ 내 카드');
+  const text = full ? `최대 ${MINE_MAX}장` : on ? (label ?? '내 카드') : (label ? `${label} 담기` : '내 카드');
+  const ariaLabel = on ? '내 지갑에서 빼기' : `내 지갑에 담기 (최대 ${MINE_MAX}장)`;
   return <button
     type="button"
     className={'cl-wallet' + (compact ? ' compact' : '') + (on ? ' on' : '')}
     aria-pressed={on}
-    title={on ? '내 지갑에서 빼기' : `내 지갑에 담기 (최대 ${MINE_MAX}장)`}
+    aria-label={compact ? ariaLabel : undefined}
+    title={ariaLabel}
     onClick={toggle}
   >
     {on ? <CircleCheck aria-hidden="true"/> : <Wallet aria-hidden="true"/>}

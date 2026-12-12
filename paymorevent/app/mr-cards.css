@@ -1,25 +1,55 @@
-/* Mr. Cards — Mr. Stocks와 같은 톤앤매너 (assets/css/style.css의 헤더·탭바·로고·제목 규칙과 같은 값)
-   마지막에 불러와서 기존 스타일 위에 덮어씁니다. */
+/* Mr. Cards & Pay — Apple iOS 26 Liquid Glass 디자인 시스템
+   Mr. Stocks(assets/css/style.css)와 동일한 토큰·유리 표면·헤더·탭바·타이포그래피 체계 */
 :root {
+  color-scheme: light;
+  /* 배경 캔버스 · 유리 표면 (라이트) */
+  --mc-canvas: #eef2f8;
   --mc-bg: #ffffff;
-  --mc-bg-alt: #f5f7fa;
-  --mc-text: #1c2330;
-  --mc-muted: #5b6575;
-  --mc-primary: #2456e8;
-  --mc-primary-dark: #1a3fb0;
-  --mc-border: #e3e7ee;
-  /* 강조색 (Mr. Stocks style.css의 --cat-*, --lv-* 와 같은 값) */
-  --mc-blue: #2a78d6;
-  --mc-orange: #eb6834;
-  --mc-green: #1baf7a;
-  --mc-yellow: #eda100;
-  --mc-pink: #c2185b;
-  --mc-purple: #6250d6;
-  --mc-up: #e0322f;
+  --mc-bg-alt: rgba(255, 255, 255, 0.54);
+  --mc-glass: rgba(255, 255, 255, 0.68);
+  --mc-glass-strong: rgba(255, 255, 255, 0.84);
+  --mc-glass-subtle: rgba(255, 255, 255, 0.46);
+  --mc-glass-hover: rgba(255, 255, 255, 0.88);
+  --mc-glass-border: rgba(255, 255, 255, 0.68);
+  --mc-hairline: rgba(15, 23, 42, 0.085);
+  --mc-border: rgba(15, 23, 42, 0.11);
+  --mc-blur: blur(24px) saturate(180%);
+  --mc-blur-heavy: blur(30px) saturate(190%);
+  --mc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+  --mc-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.045), 0 6px 18px rgba(15, 23, 42, 0.055), var(--mc-rim);
+  --mc-shadow-md: 0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 36px rgba(15, 23, 42, 0.085), var(--mc-rim);
+  --mc-shadow-lg: 0 6px 18px rgba(15, 23, 42, 0.08), 0 28px 64px rgba(15, 23, 42, 0.15), var(--mc-rim);
+  --mc-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 18px 40px rgba(0, 92, 197, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+  /* 타이포 · 포인트 1색 · 상태색 (모두 WCAG AA 4.5:1 이상 검증) */
+  --mc-text: #111827;
+  --mc-muted: #4b5565;
+  --mc-primary: #005cc5;
+  --mc-primary-dark: #004499;
   --mc-on-primary: #ffffff;
-  --mc-font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-  /* shadcn 토큰도 같은 값으로 */
-  --background: var(--mc-bg);
+  --mc-success: #096e43;
+  --mc-warn: #8a4c00;
+  --mc-danger: #bc1c22;
+
+  /* 호환 강조색 변수 (상태색 + 최소 카테고리 톤, 4.5:1+) */
+  --mc-blue: #005cc5;
+  --mc-orange: #b54708;
+  --mc-green: #096e43;
+  --mc-yellow: #8a4c00;
+  --mc-pink: #b81456;
+  --mc-purple: #5243c2;
+  --mc-up: #bc1c22;
+
+  /* 모션 · 라운드 · 8pt 그리드 */
+  --mc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mc-dur: 180ms;
+  --mc-r-sm: 12px;
+  --mc-r-md: 18px;
+  --mc-r-lg: 24px;
+  --mc-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+
+  /* shadcn 호환 토큰 */
+  --background: var(--mc-canvas);
   --foreground: var(--mc-text);
   --card-foreground: var(--mc-text);
   --popover-foreground: var(--mc-text);
@@ -28,94 +58,259 @@
   --muted-foreground: var(--mc-muted);
   --border: var(--mc-border);
   --input: var(--mc-border);
-  --radius: .75rem;
+  --radius: 1rem;
   --font-sans: var(--mc-font);
 }
-body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-text); }
+
+/* 다크 유리 표면·그림자 토큰 (색상 토큰은 mr-cards-dark.css와 동기화) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --mc-canvas: #0a0d14;
+    --mc-glass: rgba(24, 31, 46, 0.64);
+    --mc-glass-strong: rgba(18, 24, 36, 0.84);
+    --mc-glass-subtle: rgba(255, 255, 255, 0.055);
+    --mc-glass-hover: rgba(36, 46, 68, 0.78);
+    --mc-glass-border: rgba(255, 255, 255, 0.16);
+    --mc-hairline: rgba(255, 255, 255, 0.10);
+    --mc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --mc-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28), 0 8px 22px rgba(0, 0, 0, 0.24), var(--mc-rim);
+    --mc-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.34), 0 18px 42px rgba(0, 0, 0, 0.38), var(--mc-rim);
+    --mc-shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.48), 0 32px 72px rgba(0, 0, 0, 0.56), var(--mc-rim);
+    --mc-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.42), 0 20px 46px rgba(88, 166, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --mc-canvas: #0a0d14;
+  --mc-glass: rgba(24, 31, 46, 0.64);
+  --mc-glass-strong: rgba(18, 24, 36, 0.84);
+  --mc-glass-subtle: rgba(255, 255, 255, 0.055);
+  --mc-glass-hover: rgba(36, 46, 68, 0.78);
+  --mc-glass-border: rgba(255, 255, 255, 0.16);
+  --mc-hairline: rgba(255, 255, 255, 0.10);
+  --mc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --mc-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28), 0 8px 22px rgba(0, 0, 0, 0.24), var(--mc-rim);
+  --mc-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.34), 0 18px 42px rgba(0, 0, 0, 0.38), var(--mc-rim);
+  --mc-shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.48), 0 32px 72px rgba(0, 0, 0, 0.56), var(--mc-rim);
+  --mc-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.42), 0 20px 46px rgba(88, 166, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* ----- 전역 캔버스 · 스크롤바 · 포커스 링 ----- */
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--mc-canvas);
+  scrollbar-color: color-mix(in srgb, var(--mc-muted) 34%, transparent) transparent;
+  scrollbar-width: thin;
+}
+body {
+  font-family: var(--mc-font);
+  color: var(--mc-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--mc-canvas);
+  background-image:
+    radial-gradient(ellipse 80% 52% at 10% -8%, rgba(0, 102, 204, 0.12), transparent 62%),
+    radial-gradient(ellipse 68% 48% at 92% 4%, rgba(110, 145, 255, 0.11), transparent 60%),
+    radial-gradient(ellipse 64% 48% at 50% 108%, rgba(56, 189, 248, 0.08), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    background-image:
+      radial-gradient(ellipse 80% 54% at 14% -10%, rgba(88, 166, 255, 0.18), transparent 62%),
+      radial-gradient(ellipse 65% 48% at 90% 6%, rgba(114, 108, 255, 0.15), transparent 58%),
+      radial-gradient(ellipse 60% 45% at 50% 108%, rgba(14, 165, 233, 0.10), transparent 60%);
+  }
+}
+:root[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 80% 54% at 14% -10%, rgba(88, 166, 255, 0.18), transparent 62%),
+    radial-gradient(ellipse 65% 48% at 90% 6%, rgba(114, 108, 255, 0.15), transparent 58%),
+    radial-gradient(ellipse 60% 45% at 50% 108%, rgba(14, 165, 233, 0.10), transparent 60%);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--mc-muted) 28%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--mc-muted) 48%, transparent); background-clip: content-box; }
+
 .pm-site {
   --pm-blue: var(--mc-primary);
   --pm-text: var(--mc-text);
   --pm-muted: var(--mc-muted);
   --pm-line: var(--mc-border);
   font-family: var(--mc-font);
-  background: var(--mc-bg);
+  background: transparent;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.pm-site > main { flex: 1 0 auto; }
+
+/* 아이콘 통일: 선 1.5px · 라운드 캡/조인 */
+.pm-site svg[stroke="currentColor"],
+.pm-site svg.lucide {
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* ----- 헤더: 한 줄 · 로고 왼쪽 · 메뉴 오른쪽 ----- */
-.mc-container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+/* 명확한 키보드 포커스 링 */
+.pm-site :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--mc-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mc-primary) 20%, transparent);
+}
+
+/* ----- 글래스 헤더: 반투명 블러 + 1px 하이라이트 ----- */
+.mc-container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .mc-header {
   position: sticky; top: 0; z-index: 30;
-  background: color-mix(in srgb, var(--mc-bg) 90%, transparent);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--mc-border);
+  background: var(--mc-glass-strong);
+  backdrop-filter: var(--mc-blur-heavy);
+  -webkit-backdrop-filter: var(--mc-blur-heavy);
+  border-bottom: 1px solid var(--mc-hairline);
+  box-shadow: 0 1px 0 var(--mc-glass-border), 0 8px 28px rgba(15, 23, 42, 0.045);
 }
 .mc-header .mc-container { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-.mc-logo { font-weight: 800; font-size: 1.2rem; color: var(--mc-text); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+.mc-logo {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 800; font-size: 1.18rem; color: var(--mc-text); text-decoration: none;
+  letter-spacing: -.025em; white-space: nowrap;
+  transition: opacity var(--mc-dur) var(--mc-ease);
+}
+.mc-logo:hover { opacity: .82; }
 .mc-logo span, .pm-footer-brand span { color: var(--mc-primary); }
-.mc-nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
-.mc-nav a { color: var(--mc-text); text-decoration: none; font-weight: 500; font-size: 1rem; white-space: nowrap; }
-.mc-nav a:hover, .mc-nav a[aria-current="page"] { color: var(--mc-primary); }
+
+.mc-nav ul { list-style: none; display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; }
+.mc-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  color: var(--mc-muted); text-decoration: none; font-weight: 600; font-size: .92rem; white-space: nowrap;
+  transition: background var(--mc-dur) var(--mc-ease), color var(--mc-dur) var(--mc-ease), transform var(--mc-dur) var(--mc-ease);
+}
+@media (hover: hover) {
+  .mc-nav a:hover { color: var(--mc-text); background: var(--mc-glass-subtle); }
+}
+.mc-nav a:active { transform: scale(0.97); }
+.mc-nav a[aria-current="page"] {
+  color: var(--mc-primary); font-weight: 700;
+  background: color-mix(in srgb, var(--mc-primary) 11%, var(--mc-glass));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mc-primary) 22%, transparent);
+}
 .mc-tabbar { display: none; }
 
-/* ----- 본문 폭과 제목: Mr. Stocks 페이지 머리와 같은 크기 ----- */
-.pm-main { max-width: 1080px; padding: 24px 16px 64px; }
+/* ----- 본문 폭과 제목 ----- */
+.pm-main { max-width: 1080px; padding: 28px 20px 64px; }
 .pm-intro { margin: 0 0 16px; }
-.pm-intro h1 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; margin: 0; }
-.pm-intro p { font-size: .85rem; color: var(--mc-muted); margin-top: 4px; }
+.pm-intro h1 { font-size: 1.6rem; line-height: 1.25; letter-spacing: -.02em; margin: 0; font-weight: 800; }
+.pm-intro p { font-size: .88rem; color: var(--mc-muted); margin-top: 6px; }
 
-/* ----- 바닥글: 레이아웃은 mc.css의 .mc .pm-footer 규칙을 따른다 ----- */
-
-/* ----- 휴대폰: 위 메뉴 대신 하단 탭바 (Mr. Stocks와 같은 높이·글자·색) ----- */
+/* ----- 휴대폰: iOS 26 플로팅 글래스 탭바 ----- */
 @media (max-width: 720px) {
-  .mc-header .mc-container { height: 56px; }
+  .mc-container { padding: 0 16px; }
+  .mc-header .mc-container { height: 60px; }
   .mc-nav { display: none; }
-  .pm-site { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .pm-site { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
   .mc-tabbar {
-    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    padding-bottom: env(safe-area-inset-bottom);
-    background: color-mix(in srgb, var(--mc-bg) 92%, transparent);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-top: 1px solid var(--mc-border);
+    display: flex; align-items: center; gap: 2px;
+    position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 35;
+    padding: 5px;
+    border-radius: 26px;
+    background: var(--mc-glass-strong);
+    backdrop-filter: var(--mc-blur-heavy);
+    -webkit-backdrop-filter: var(--mc-blur-heavy);
+    border: 1px solid var(--mc-glass-border);
+    box-shadow: var(--mc-shadow-lg);
   }
   .mc-tabbar a {
-    flex: 1; min-width: 0; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 0 10px;
-    color: var(--mc-muted); text-decoration: none; font-size: .72rem; font-weight: 600; white-space: nowrap;
+    flex: 1; min-width: 0; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; padding: 6px 2px; border-radius: 20px;
+    color: var(--mc-muted); text-decoration: none; font-size: .68rem; font-weight: 600; white-space: nowrap;
+    letter-spacing: -.02em;
+    transition: background var(--mc-dur) var(--mc-ease), color var(--mc-dur) var(--mc-ease), transform var(--mc-dur) var(--mc-ease);
   }
-  .mc-tabbar a svg { width: 22px; height: 22px; }
-  .mc-tabbar a[aria-current="page"] { color: var(--mc-primary); }
+  .mc-tabbar a:active { transform: scale(0.95); }
+  .mc-tabbar a svg { width: 21px; height: 21px; stroke-width: 1.6; }
+  .mc-tabbar a[aria-current="page"] {
+    color: var(--mc-primary); font-weight: 700;
+    background: color-mix(in srgb, var(--mc-primary) 13%, var(--mc-glass-subtle));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
   .pm-main { padding: 20px 16px 40px; }
-  .pm-chips { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; } /* 본문 여백 16px에 맞춤 */
-  .pm-intro h1 { font-size: 1.35rem; }
-  /* 바닥글 여백·배치는 mc.css의 .mc .pm-footer 규칙을 따름 */
+  .pm-chips { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+  .pm-intro h1 { font-size: 1.4rem; }
 }
 
-/* ----- 사이트 전환(Mr. Stocks ↔ Mr. Cards)과 다크 모드 버튼: Mr. Stocks와 같은 모양 ----- */
-.mc-head-right { display: flex; align-items: center; gap: 20px; }
-.site-switch { position: relative; display: flex; align-items: center; gap: 2px; }
+/* ----- 사이트 전환 & 테마 버튼 (44px 터치 타깃) ----- */
+.mc-head-right { display: flex; align-items: center; gap: 12px; }
+.site-switch { position: relative; display: flex; align-items: center; gap: 0; }
 .site-switch-btn {
-  width: 28px; height: 28px; border: 0; border-radius: 8px; padding: 0; cursor: pointer;
+  width: 44px; height: 44px; margin-left: -4px; border: 0; border-radius: 999px; padding: 0; cursor: pointer;
   background: transparent; color: var(--mc-muted); display: inline-flex; align-items: center; justify-content: center;
+  transition: background var(--mc-dur) var(--mc-ease), color var(--mc-dur) var(--mc-ease), transform var(--mc-dur) var(--mc-ease);
 }
-.site-switch-btn:hover, .site-switch-btn[aria-expanded="true"] { background: var(--mc-bg-alt); color: var(--mc-text); }
-.site-switch-btn svg { width: 16px; height: 16px; transition: transform .15s; }
+@media (hover: hover) {
+  .site-switch-btn:hover, .site-switch-btn[aria-expanded="true"] { background: var(--mc-glass-subtle); color: var(--mc-text); }
+}
+.site-switch-btn:active { transform: scale(0.95); }
+.site-switch-btn svg { width: 17px; height: 17px; transition: transform 200ms var(--mc-ease); }
 .site-switch-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+
 .site-switch-menu {
-  position: absolute; top: calc(100% + 10px); left: -8px; z-index: 40; width: min(204px, 94vw); padding: 6px;
-  background: var(--mc-bg); border: 1px solid var(--mc-border); border-radius: 14px;
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--mc-text) 14%, transparent);
+  position: absolute; top: calc(100% + 10px); left: -6px; z-index: 50; width: min(224px, 92vw); padding: 8px;
+  background: var(--mc-glass-strong);
+  backdrop-filter: var(--mc-blur-heavy);
+  -webkit-backdrop-filter: var(--mc-blur-heavy);
+  border: 1px solid var(--mc-glass-border);
+  border-radius: 20px;
+  box-shadow: var(--mc-shadow-lg);
+  animation: mc-pop 180ms var(--mc-ease);
 }
-.site-switch-menu a { display: flex; align-items: center; min-height: 44px; padding: 10px 12px; border-radius: 10px; color: var(--mc-text); text-decoration: none; }
-.site-switch-menu a:hover { background: var(--mc-bg-alt); }
-.site-switch-menu a[aria-current="true"] { background: color-mix(in srgb, var(--mc-primary) 10%, transparent); }
-.site-switch-menu b { display: block; font-weight: 800; font-size: 1rem; }
+@keyframes mc-pop { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
+.site-switch-menu a {
+  display: flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 14px;
+  color: var(--mc-text); text-decoration: none;
+  transition: background var(--mc-dur) var(--mc-ease), transform var(--mc-dur) var(--mc-ease);
+}
+.site-switch-menu a:hover { background: var(--mc-glass-hover); }
+.site-switch-menu a:active { transform: scale(0.98); }
+.site-switch-menu a[aria-current="true"] {
+  background: color-mix(in srgb, var(--mc-primary) 13%, var(--mc-glass-subtle));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mc-primary) 24%, transparent);
+}
+.site-switch-menu b { display: block; font-weight: 800; font-size: .96rem; letter-spacing: -.015em; }
 .site-switch-menu b span { color: var(--mc-primary); }
+
 .theme-btn {
-  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--mc-border); flex: none;
-  background: var(--mc-bg); color: var(--mc-text); cursor: pointer;
+  width: 44px; height: 44px; border-radius: 50%; flex: none;
+  border: 1px solid var(--mc-glass-border);
+  background: var(--mc-glass);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: var(--mc-shadow-sm);
+  color: var(--mc-text); cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  transition: background var(--mc-dur) var(--mc-ease), border-color var(--mc-dur) var(--mc-ease), color var(--mc-dur) var(--mc-ease), box-shadow var(--mc-dur) var(--mc-ease), transform var(--mc-dur) var(--mc-ease);
 }
-.theme-btn:hover { border-color: var(--mc-primary); color: var(--mc-primary); }
-.theme-btn svg { width: 18px; height: 18px; }
+@media (hover: hover) {
+  .theme-btn:hover {
+    background: var(--mc-glass-hover);
+    border-color: color-mix(in srgb, var(--mc-primary) 40%, var(--mc-glass-border));
+    color: var(--mc-primary);
+    box-shadow: var(--mc-shadow-hover);
+    transform: translateY(-1px);
+  }
+}
+.theme-btn:active { transform: scale(0.95); }
+.theme-btn svg { width: 19px; height: 19px; stroke-width: 1.6; }
 .theme-btn .moon { display: none; }
 :root[data-theme="dark"] .theme-btn .sun { display: none; }
 :root[data-theme="dark"] .theme-btn .moon { display: inline; }
@@ -124,8 +319,17 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
   :root:not([data-theme="light"]) .theme-btn .moon { display: inline; }
 }
 
-@media (min-width: 721px) and (max-width: 910px) {
-  .mc-nav ul { gap: 14px; }
-  .mc-nav a { font-size: .86rem; }
+@media (min-width: 721px) and (max-width: 960px) {
+  .mc-nav ul { gap: 2px; }
+  .mc-nav a { font-size: .85rem; padding: 0 10px; }
   .mc-head-right { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
