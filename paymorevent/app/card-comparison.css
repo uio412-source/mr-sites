@@ -1,6 +1,6 @@
 /* 카드 비교 시트 · 브랜드 텍스트 — Apple iOS 26 Liquid Glass */
-.cd-brand-text { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 0; font-size: .84rem; line-height: 1.55; color: var(--mc-text); font-weight: 600; word-break: keep-all; }
-.cd-brand-text span { color: var(--mc-muted); flex: none; font-weight: 600; }
+.cd-brand-text { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 0; font-size: .92rem; line-height: 1.55; color: var(--mc-text); font-weight: 600; word-break: keep-all; }
+.cd-brand-text span { color: var(--mc-muted); flex: none; font-weight: 700; font-size: .84rem; }
 .mc-sheet-head h2 span { color: var(--mc-primary); font-size: .9rem; margin-left: 6px; }
 .mc-sheet-body { overscroll-behavior: contain; }
 .mc-cmpt { border-collapse: separate; border-spacing: 0; }

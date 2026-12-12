@@ -1,9 +1,5 @@
 /* Mr. Savings — Apple iOS 26 Liquid Glass 금리 비교 */
 :root { --wash: var(--accent-soft); }
-html[data-theme="dark"] { --wash: var(--accent-soft); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --wash: var(--accent-soft); }
-}
 
 main.container { padding-block: 28px 56px; min-height: 68vh; font-size: .88rem; }
 .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }

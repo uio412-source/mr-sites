@@ -1,58 +1,29 @@
-/* Mr. Cards 다크 모드 토큰 — Apple iOS 26 Liquid Glass (WCAG AA 4.5:1+ 검증)
+/* Mr. Cards 다크 모드 토큰 — Apple iOS 26 Liquid Glass (다크 기본 · WCAG AA 4.5:1+ 검증)
    주의: scripts/dark-theme.mjs를 다시 실행하면 덮어써지므로 실행 전 확인하세요. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --mc-bg: #141a26;
-    --mc-bg-alt: rgba(255, 255, 255, 0.06);
-    --mc-text: #f2f5fa;
-    --mc-muted: #a0aec0;
-    --mc-primary: var(--accent);
-    --mc-primary-dark: var(--accent-strong);
-    --mc-border: rgba(255, 255, 255, 0.14);
-    --mc-success: #3dd68c;
-    --mc-warn: #f5b83d;
-    --mc-danger: #ff7272;
-    --mc-blue: var(--accent);
-    --mc-orange: #ff9b5e;
-    --mc-green: #3dd68c;
-    --mc-yellow: #f5b83d;
-    --mc-pink: #ff75a8;
-    --mc-purple: #a89dff;
-    --mc-up: #ff7272;
-    --mc-on-primary: #08111f;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --mc-bg: #141a26;
-  --mc-bg-alt: rgba(255, 255, 255, 0.06);
+:root:not([data-theme="light"]) {
+  --mc-bg: #151c29;
+  --mc-bg-alt: rgba(255, 255, 255, 0.065);
   --mc-text: #f2f5fa;
-  --mc-muted: #a0aec0;
+  --mc-muted: #b2bfd1;
   --mc-primary: var(--accent);
   --mc-primary-dark: var(--accent-strong);
-  --mc-border: rgba(255, 255, 255, 0.14);
+  --mc-border: rgba(255, 255, 255, 0.20);
+  --mc-hairline: rgba(255, 255, 255, 0.14);
   --mc-success: #3dd68c;
   --mc-warn: #f5b83d;
-  --mc-danger: #ff7272;
+  --mc-danger: #ff7b7b;
   --mc-blue: var(--accent);
   --mc-orange: #ff9b5e;
   --mc-green: #3dd68c;
   --mc-yellow: #f5b83d;
   --mc-pink: #ff75a8;
   --mc-purple: #a89dff;
-  --mc-up: #ff7272;
-  --mc-on-primary: #08111f;
+  --mc-up: #ff7b7b;
+  --mc-on-primary: #06101f;
   color-scheme: dark;
 }
 /* 카드사·결제 브랜드 로고는 검은 글자가 많아 다크 모드에서 부드러운 흰 필 바탕을 깔아 줌 */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) :is(img[src*="/issuers/"], img[src*="/brands/"]) {
-    background: rgba(255, 255, 255, 0.94);
-    border-radius: 6px;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.94);
-  }
-}
-:root[data-theme="dark"] :is(img[src*="/issuers/"], img[src*="/brands/"]) {
+:root:not([data-theme="light"]) :is(img[src*="/issuers/"], img[src*="/brands/"]) {
   background: rgba(255, 255, 255, 0.94);
   border-radius: 6px;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.94);

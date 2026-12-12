@@ -22,7 +22,7 @@
 .ep-bar > span { font-size: .92rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .ep-bar .mc-check { margin-left: auto; min-height: 44px; }
 .ep-bar .mc-select {
-  border: 1px solid var(--mc-glass-border); padding: 6px 32px 6px 12px; min-height: 40px;
+  border: 1px solid var(--mc-glass-border); padding: 6px 32px 6px 12px; min-height: 44px;
 }
 .ep-row { scroll-margin-block: 88px; transition: background var(--mc-dur) var(--mc-ease); }
 .ep-row + .ep-row { border-top: 1px solid var(--mc-hairline); }

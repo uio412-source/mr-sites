@@ -1,47 +1,54 @@
-/* Mr. Cards & Pay — Apple iOS 26 Liquid Glass 디자인 시스템
+/* Mr. Cards & Pay — Apple iOS 26 Liquid Glass 디자인 시스템 (다크 기본, 라이트 선택 유지)
    Mr. Stocks(assets/css/style.css)와 동일한 토큰·유리 표면·헤더·탭바·타이포그래피 체계 */
 :root {
-  color-scheme: light;
-  --accent: #0a84ff;
-  --accent-strong: #0069d9;
-  --accent-soft: rgba(10, 132, 255, .14);
-  /* 배경 캔버스 · 유리 표면 (라이트) */
-  --mc-canvas: #eef2f8;
-  --mc-bg: #ffffff;
-  --mc-bg-alt: rgba(255, 255, 255, 0.54);
-  --mc-glass: rgba(255, 255, 255, 0.68);
-  --mc-glass-strong: rgba(255, 255, 255, 0.84);
-  --mc-glass-subtle: rgba(255, 255, 255, 0.46);
-  --mc-glass-hover: rgba(255, 255, 255, 0.88);
-  --mc-glass-border: rgba(255, 255, 255, 0.68);
-  --mc-hairline: rgba(15, 23, 42, 0.085);
-  --mc-border: rgba(15, 23, 42, 0.11);
+  color-scheme: dark;
+  --accent: #58a9ff;
+  --accent-strong: #2c8eff;
+  --accent-soft: rgba(88, 169, 255, .20);
+  /* 배경 캔버스 · 유리 표면 (다크 기본) */
+  --mc-canvas: #0a0d14;
+  --mc-bg: #151c29;
+  --mc-bg-alt: rgba(255, 255, 255, 0.065);
+  --mc-glass: rgba(26, 34, 50, 0.78);
+  --mc-glass-strong: rgba(20, 27, 40, 0.90);
+  --mc-glass-subtle: rgba(255, 255, 255, 0.07);
+  --mc-glass-hover: rgba(38, 49, 72, 0.86);
+  --mc-glass-border: rgba(255, 255, 255, 0.18);
+  --mc-hairline: rgba(255, 255, 255, 0.14);
+  --mc-border: rgba(255, 255, 255, 0.20);
+  --mc-table-head: rgba(255, 255, 255, 0.085);
+  --mc-table-line: rgba(255, 255, 255, 0.14);
+  --mc-table-row-hover: rgba(255, 255, 255, 0.045);
+  --mc-btn-bg: rgba(34, 44, 66, 0.82);
+  --mc-btn-border: rgba(255, 255, 255, 0.22);
+  --mc-art-stage: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035) 72%), rgba(24, 32, 48, 0.86);
+  --mc-art-rim: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 14px 36px rgba(0, 0, 0, 0.44);
   --mc-blur: blur(24px) saturate(180%);
   --mc-blur-heavy: blur(30px) saturate(190%);
-  --mc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.42);
-  --mc-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.045), 0 6px 18px rgba(15, 23, 42, 0.055), var(--mc-rim);
-  --mc-shadow-md: 0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 36px rgba(15, 23, 42, 0.085), var(--mc-rim);
-  --mc-shadow-lg: 0 6px 18px rgba(15, 23, 42, 0.08), 0 28px 64px rgba(15, 23, 42, 0.15), var(--mc-rim);
-  --mc-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 18px 40px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --mc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --mc-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.30), 0 8px 22px rgba(0, 0, 0, 0.26), var(--mc-rim);
+  --mc-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.36), 0 18px 42px rgba(0, 0, 0, 0.40), var(--mc-rim);
+  --mc-shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.48), 0 32px 72px rgba(0, 0, 0, 0.56), var(--mc-rim);
+  --mc-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.44), 0 20px 46px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.26);
 
-  /* 타이포 · 포인트 1색 · 상태색 (모두 WCAG AA 4.5:1 이상 검증) */
-  --mc-text: #111827;
-  --mc-muted: #4b5565;
+  /* 타이포 · 포인트 1색 · 상태색 (WCAG AA 4.5:1+ 검증) */
+  --mc-text: #f2f5fa;
+  --mc-muted: #b2bfd1;
   --mc-primary: var(--accent);
   --mc-primary-dark: var(--accent-strong);
-  --mc-on-primary: #ffffff;
-  --mc-success: #096e43;
-  --mc-warn: #8a4c00;
-  --mc-danger: #bc1c22;
+  --mc-on-primary: #06101f;
+  --mc-success: #3dd68c;
+  --mc-warn: #f5b83d;
+  --mc-danger: #ff7b7b;
 
-  /* 호환 강조색 변수 (상태색 + 최소 카테고리 톤, 4.5:1+) */
+  /* 호환 강조색 변수 */
   --mc-blue: var(--accent);
-  --mc-orange: #b54708;
-  --mc-green: #096e43;
-  --mc-yellow: #8a4c00;
-  --mc-pink: #b81456;
-  --mc-purple: #5243c2;
-  --mc-up: #bc1c22;
+  --mc-orange: #ff9b5e;
+  --mc-green: #3dd68c;
+  --mc-yellow: #f5b83d;
+  --mc-pink: #ff75a8;
+  --mc-purple: #a89dff;
+  --mc-up: #ff7b7b;
 
   /* 모션 · 라운드 · 8pt 그리드 */
   --mc-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -65,51 +72,49 @@
   --font-sans: var(--mc-font);
 }
 
-/* 다크 유리 표면·그림자 토큰 (색상 토큰은 mr-cards-dark.css와 동기화) */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --accent: #409cff;
-    --accent-strong: #0a84ff;
-    --accent-soft: rgba(64, 156, 255, .18);
-  }
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --mc-canvas: #0a0d14;
-    --mc-glass: rgba(24, 31, 46, 0.64);
-    --mc-glass-strong: rgba(18, 24, 36, 0.84);
-    --mc-glass-subtle: rgba(255, 255, 255, 0.055);
-    --mc-glass-hover: rgba(36, 46, 68, 0.78);
-    --mc-glass-border: rgba(255, 255, 255, 0.16);
-    --mc-hairline: rgba(255, 255, 255, 0.10);
-    --mc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-    --mc-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28), 0 8px 22px rgba(0, 0, 0, 0.24), var(--mc-rim);
-    --mc-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.34), 0 18px 42px rgba(0, 0, 0, 0.38), var(--mc-rim);
-    --mc-shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.48), 0 32px 72px rgba(0, 0, 0, 0.56), var(--mc-rim);
-    --mc-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.42), 0 20px 46px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  }
-}
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --accent: #409cff;
-  --accent-strong: #0a84ff;
-  --accent-soft: rgba(64, 156, 255, .18);
-  --mc-canvas: #0a0d14;
-  --mc-glass: rgba(24, 31, 46, 0.64);
-  --mc-glass-strong: rgba(18, 24, 36, 0.84);
-  --mc-glass-subtle: rgba(255, 255, 255, 0.055);
-  --mc-glass-hover: rgba(36, 46, 68, 0.78);
-  --mc-glass-border: rgba(255, 255, 255, 0.16);
-  --mc-hairline: rgba(255, 255, 255, 0.10);
-  --mc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-  --mc-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28), 0 8px 22px rgba(0, 0, 0, 0.24), var(--mc-rim);
-  --mc-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.34), 0 18px 42px rgba(0, 0, 0, 0.38), var(--mc-rim);
-  --mc-shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.48), 0 32px 72px rgba(0, 0, 0, 0.56), var(--mc-rim);
-  --mc-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.42), 0 20px 46px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-}
-html[data-theme="light"] {
+/* 라이트 모드: 사용자가 라이트를 선택했을 때만 적용 */
+:root[data-theme="light"] {
+  color-scheme: light;
   --accent: #0a84ff;
   --accent-strong: #0069d9;
   --accent-soft: rgba(10, 132, 255, .14);
+  --mc-canvas: #eef2f8;
+  --mc-bg: #ffffff;
+  --mc-bg-alt: rgba(255, 255, 255, 0.54);
+  --mc-glass: rgba(255, 255, 255, 0.72);
+  --mc-glass-strong: rgba(255, 255, 255, 0.86);
+  --mc-glass-subtle: rgba(255, 255, 255, 0.48);
+  --mc-glass-hover: rgba(255, 255, 255, 0.90);
+  --mc-glass-border: rgba(255, 255, 255, 0.72);
+  --mc-hairline: rgba(15, 23, 42, 0.085);
+  --mc-border: rgba(15, 23, 42, 0.12);
+  --mc-table-head: rgba(15, 23, 42, 0.045);
+  --mc-table-line: rgba(15, 23, 42, 0.10);
+  --mc-table-row-hover: rgba(15, 23, 42, 0.028);
+  --mc-btn-bg: rgba(255, 255, 255, 0.78);
+  --mc-btn-border: rgba(15, 23, 42, 0.12);
+  --mc-art-stage: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.94), rgba(241, 245, 251, 0.74) 72%);
+  --mc-art-rim: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 12px 30px rgba(15, 23, 42, 0.09);
+  --mc-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+  --mc-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.045), 0 6px 18px rgba(15, 23, 42, 0.055), var(--mc-rim);
+  --mc-shadow-md: 0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 36px rgba(15, 23, 42, 0.085), var(--mc-rim);
+  --mc-shadow-lg: 0 6px 18px rgba(15, 23, 42, 0.08), 0 28px 64px rgba(15, 23, 42, 0.15), var(--mc-rim);
+  --mc-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 18px 40px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --mc-text: #111827;
+  --mc-muted: #4b5565;
+  --mc-primary: #0066d6;
+  --mc-primary-dark: #0050ad;
+  --mc-on-primary: #ffffff;
+  --mc-success: #096e43;
+  --mc-warn: #8a4c00;
+  --mc-danger: #bc1c22;
+  --mc-blue: var(--accent);
+  --mc-orange: #b54708;
+  --mc-green: #096e43;
+  --mc-yellow: #8a4c00;
+  --mc-pink: #b81456;
+  --mc-purple: #5243c2;
+  --mc-up: #bc1c22;
 }
 
 /* ----- 전역 캔버스 · 스크롤바 · 포커스 링 ----- */
@@ -127,25 +132,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--mc-canvas);
   background-image:
-    radial-gradient(ellipse 80% 52% at 10% -8%, rgba(10, 132, 255, 0.12), transparent 62%),
-    radial-gradient(ellipse 68% 48% at 92% 4%, rgba(10, 132, 255, 0.08), transparent 60%),
-    radial-gradient(ellipse 64% 48% at 50% 108%, rgba(56, 189, 248, 0.08), transparent 60%);
-  background-attachment: fixed;
-  min-height: 100dvh;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body {
-    background-image:
-      radial-gradient(ellipse 80% 54% at 14% -10%, rgba(64, 156, 255, 0.18), transparent 62%),
-      radial-gradient(ellipse 65% 48% at 90% 6%, rgba(64, 156, 255, 0.11), transparent 58%),
-      radial-gradient(ellipse 60% 45% at 50% 108%, rgba(10, 132, 255, 0.10), transparent 60%);
-  }
-}
-:root[data-theme="dark"] body {
-  background-image:
     radial-gradient(ellipse 80% 54% at 14% -10%, rgba(64, 156, 255, 0.18), transparent 62%),
     radial-gradient(ellipse 65% 48% at 90% 6%, rgba(64, 156, 255, 0.11), transparent 58%),
     radial-gradient(ellipse 60% 45% at 50% 108%, rgba(10, 132, 255, 0.10), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+:root[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 80% 52% at 10% -8%, rgba(10, 132, 255, 0.12), transparent 62%),
+    radial-gradient(ellipse 68% 48% at 92% 4%, rgba(10, 132, 255, 0.08), transparent 60%),
+    radial-gradient(ellipse 64% 48% at 50% 108%, rgba(56, 189, 248, 0.08), transparent 60%);
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -327,13 +324,10 @@ body {
 }
 .theme-btn:active { transform: scale(0.95); }
 .theme-btn svg { width: 19px; height: 19px; stroke-width: 1.6; }
-.theme-btn .moon { display: none; }
-:root[data-theme="dark"] .theme-btn .sun { display: none; }
-:root[data-theme="dark"] .theme-btn .moon { display: inline; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-btn .sun { display: none; }
-  :root:not([data-theme="light"]) .theme-btn .moon { display: inline; }
-}
+.theme-btn .sun { display: none; }
+.theme-btn .moon { display: inline; }
+:root[data-theme="light"] .theme-btn .sun { display: inline; }
+:root[data-theme="light"] .theme-btn .moon { display: none; }
 
 @media (min-width: 721px) and (max-width: 960px) {
   .mc-nav ul { gap: 2px; }
@@ -347,5 +341,8 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .theme-btn:hover, .mc-btn:hover, .mc-more:hover, .cd-jump a:hover, .cd-share-button:hover, a.cd-badge:hover, .cu-tile:hover {
+    transform: none !important;
   }
 }

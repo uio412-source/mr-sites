@@ -16,23 +16,19 @@ const subSite = document.documentElement.dataset.site || "";
 const isHotels = subSite !== ""; // 종목 데이터 배지·새로고침 버튼은 Mr. Stocks에서만
 const siteRoot = subSite ? "../" : "";
 
-// ---------- 공통: 다크/라이트 모드 전환 (선택은 이 브라우저에만 저장) ----------
+// ---------- 공통: 다크/라이트 모드 전환 (선택은 이 브라우저에만 저장, 기본은 다크) ----------
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.documentElement;
-  const sysDark = window.matchMedia("(prefers-color-scheme: dark)");
-  const current = () => root.dataset.theme || (sysDark.matches ? "dark" : "light");
+  if (!root.dataset.theme) {
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    root.dataset.theme = saved === "light" ? "light" : "dark";
+  }
+  const current = () => (root.dataset.theme === "light" ? "light" : "dark");
   const syncThemeColor = () => {
-    const explicit = root.dataset.theme;
-    const active = current() === "dark" ? "#0a0d14" : "#eef2f8";
+    const active = current() === "light" ? "#eef2f8" : "#0a0d14";
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-      if (explicit) {
-        m.setAttribute("content", active);
-      } else {
-        const media = m.getAttribute("media") || "";
-        if (media.includes("dark")) m.setAttribute("content", "#0a0d14");
-        else if (media.includes("light")) m.setAttribute("content", "#eef2f8");
-        else m.setAttribute("content", active);
-      }
+      m.setAttribute("content", active);
     });
   };
   syncThemeColor();
@@ -49,7 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
       window.dispatchEvent(new Event("themechange"));
     });
   }
-  sysDark.addEventListener("change", () => { label(); syncThemeColor(); window.dispatchEvent(new Event("themechange")); });
 });
 
 // ---------- 공통: 사이트 전환 (Stocks·Savings·Hotels·Travel). Mr.Cards & Pay 메뉴는 paymorevent/components/customer-shell.tsx ----------

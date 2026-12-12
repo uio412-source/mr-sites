@@ -74,35 +74,26 @@ function SiteSwitch() {
   </div>;
 }
 
-// 다크/라이트 전환: Mr. Stocks와 같은 저장값(localStorage "theme")을 같이 씀
+// 다크/라이트 전환: Mr. Stocks와 같은 저장값(localStorage "theme")을 같이 씀 (미지정 시 다크 기본)
 function syncThemeColorMeta() {
-  const explicit = document.documentElement.dataset.theme;
-  const dark = explicit ? explicit === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark = document.documentElement.dataset.theme !== 'light';
   const active = dark ? '#0a0d14' : '#eef2f8';
   document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(meta => {
-    if (explicit) {
-      meta.content = active;
-    } else {
-      const media = meta.getAttribute('media') ?? '';
-      if (media.includes('dark')) meta.content = '#0a0d14';
-      else if (media.includes('light')) meta.content = '#eef2f8';
-      else meta.content = active;
-    }
+    meta.content = active;
   });
 }
 
 function ThemeButton() {
-  const isDark = () => {
-    const theme = document.documentElement.dataset.theme;
-    return theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  };
+  const isDark = () => document.documentElement.dataset.theme !== 'light';
   const [dark, setDark] = useState(isDark);
   useEffect(() => {
+    if (!document.documentElement.dataset.theme) {
+      let saved: string | null = null;
+      try { saved = localStorage.getItem('theme'); } catch { /* ignore */ }
+      document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+    }
+    setDark(isDark());
     syncThemeColorMeta();
-    const media = matchMedia('(prefers-color-scheme: dark)');
-    const sync = () => { setDark(isDark()); syncThemeColorMeta(); };
-    media.addEventListener('change', sync);
-    return () => media.removeEventListener('change', sync);
   }, []);
   const toggle = () => {
     const next = isDark() ? 'light' : 'dark';

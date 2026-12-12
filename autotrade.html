@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0d14">
+  <script>(function(){var t="dark";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s;}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#eef2f8":"#0a0d14";})();</script>
   <title>자동매매 | Mr. Stocks</title>
   <meta name="description" content="줍줍LV에 맞춰 매일 모으고, 깊은 조정에서 나눠 채우는 자동매매 설정.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -21,7 +21,6 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/portfolio.css">
   <link rel="stylesheet" href="assets/css/autotrade.css">
-  <script>try{var t=localStorage.getItem("theme");if(t){document.documentElement.dataset.theme=t;var c=t==="dark"?"#0a0d14":"#eef2f8";document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=c})}}catch(e){}</script>
 </head>
 <body>
   <header class="site-header">

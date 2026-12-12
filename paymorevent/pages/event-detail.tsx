@@ -45,7 +45,13 @@ export default function EventDetail({offer: o, cards, events}: {offer: Offer; ca
     .sort((a, b) => (a.endsAt ?? '9').localeCompare(b.endsAt ?? '9')).slice(0, 4), [live, o.issuer, v.field, sameMerchant]);
 
   return <div className="pm-site mc"><SiteHeader current={o.kind === 'cashback' ? 'cashback' : 'events'}/><main className="mc-main mc-detail cd">
-    <a className="mc-back" href={list}>← {o.kind === 'cashback' ? '발급이벤트' : '카드사 이벤트'}</a>
+    <nav className="cd-nav" aria-label="현재 위치">
+      <a className="mc-back" href={list}>← {o.kind === 'cashback' ? '발급이벤트' : '카드사 이벤트'}</a>
+      <ol className="cd-crumb">
+        <li><a href={list}>{o.kind === 'cashback' ? '발급이벤트' : '카드사 이벤트'}</a></li>
+        <li aria-current="page">{v.name}</li>
+      </ol>
+    </nav>
     <header className="ed-head">
       <p className="ed-kicker"><IssuerTile issuer={o.issuer} size="sm"/>{o.issuer} · {o.kind === 'cashback' ? '신규 발급' : v.field}
         <span className={'mc-pill' + (status === '진행 중' ? ' ok' : ' warn')}>{status === '진행 중' && d ? d : status}</span></p>
@@ -58,19 +64,19 @@ export default function EventDetail({offer: o, cards, events}: {offer: Offer; ca
       </div>
     </header>
 
-    <table className="cd-t cd-info"><tbody>
+    <div className="cd-table-wrap"><table className="cd-t cd-info"><tbody>
       {facts.filter(([, val]) => val).map(([k, val, unknown]) => <tr key={k}><th scope="row">{k}</th><td>{unknown ? <span className="ed-unknown">{val}</span> : <b>{val}</b>}</td></tr>)}
-    </tbody></table>
+    </tbody></table></div>
     {!v.detailed && <p className="mc-note">제목·기간만 확인한 이벤트예요. 조건은 카드사 안내를 확인하세요.</p>}
 
     {steps.length > 0 && <section className="cd-sec"><h2>받는 조건</h2><ol className="ed-steps">{steps.map((s, i) => <li key={i}>{s}</li>)}</ol></section>}
 
-    {!!o.rewards?.length && <section className="cd-sec"><h2>받는 혜택</h2><table className="cd-t cd-pk">
+    {!!o.rewards?.length && <section className="cd-sec"><h2>받는 혜택</h2><div className="cd-table-wrap"><table className="cd-t cd-pk">
       <thead><tr><th scope="col">혜택</th><th scope="col">금액</th><th scope="col">구분</th></tr></thead>
       <tbody>{o.rewards.map((r, i) => <tr key={i}>
         <th scope="row"><b>{r.label}</b>{r.conditions.length > 0 && <small>{r.conditions.slice(0, 2).join(' · ')}</small>}</th>
         <td className="cd-t-num"><b>{won(r.amount)}</b></td><td className="cd-t-num"><span>{r.choiceGroup ? '택1' : '–'}</span></td>
-      </tr>)}</tbody></table></section>}
+      </tr>)}</tbody></table></div></section>}
 
     {(o.cardTarget || o.cardNames?.length || related.length > 0) && <section className="cd-sec">
       <h2>대상 카드 <small>{related.length ? related.length + '종' : ''}</small></h2>

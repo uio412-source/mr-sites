@@ -3,15 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0d14">
+  <script>(function(){var t="dark";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s;}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#eef2f8":"#0a0d14";})();</script>
   <title>페이지를 찾을 수 없습니다 | Mr. Cards &amp; Pay · Mr. Stocks · Mr. Savings · Mr. Hotels · Mr. Travel</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/mr-sites/assets/img/favicon.svg" type="image/svg+xml">
-  <script>(function(){var mq=window.matchMedia("(prefers-color-scheme: dark)");function sync(){var t=document.documentElement.dataset.theme;var c=(t?t==="dark":mq.matches)?"#0a0d14":"#eef2f8";document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){if(t){m.content=c}else{var md=m.getAttribute("media")||"";m.content=md.indexOf("dark")>=0?"#0a0d14":md.indexOf("light")>=0?"#eef2f8":c}})}try{var saved=localStorage.getItem("theme");if(saved)document.documentElement.dataset.theme=saved}catch(e){}sync();if(mq.addEventListener)mq.addEventListener("change",sync)})();</script>
   <style>
     :root {
+      color-scheme: dark;
+      --canvas: #0a0d14;
+      --glass: rgba(26, 34, 50, 0.78);
+      --glass-item: rgba(255, 255, 255, 0.065);
+      --glass-hover: rgba(38, 49, 72, 0.86);
+      --border: rgba(255, 255, 255, 0.18);
+      --hairline: rgba(255, 255, 255, 0.14);
+      --ink: #f2f5fa;
+      --muted: #b0bccf;
+      --accent: #58a9ff;
+      --accent-strong: #2c8eff;
+      --accent-soft: rgba(88, 169, 255, .20);
+      --on-accent: #06101f;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 32px 72px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    :root[data-theme="light"] {
       color-scheme: light;
       --canvas: #eef2f8;
       --glass: rgba(255, 255, 255, 0.72);
@@ -27,59 +42,24 @@
       --on-accent: #ffffff;
       --shadow: 0 6px 18px rgba(15, 23, 42, 0.07), 0 28px 64px rgba(15, 23, 42, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.92);
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --accent: #409cff;
-        --accent-strong: #0a84ff;
-        --accent-soft: rgba(64, 156, 255, .18);
-      }
-      :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --canvas: #0a0d14;
-        --glass: rgba(24, 31, 46, 0.68);
-        --glass-item: rgba(255, 255, 255, 0.055);
-        --glass-hover: rgba(36, 46, 68, 0.80);
-        --border: rgba(255, 255, 255, 0.16);
-        --hairline: rgba(255, 255, 255, 0.10);
-        --ink: #f2f5fa;
-        --muted: #a0aec0;
-        --on-accent: #08111f;
-        --shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 32px 72px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      }
-    }
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --canvas: #0a0d14;
-      --glass: rgba(24, 31, 46, 0.68);
-      --glass-item: rgba(255, 255, 255, 0.055);
-      --glass-hover: rgba(36, 46, 68, 0.80);
-      --border: rgba(255, 255, 255, 0.16);
-      --hairline: rgba(255, 255, 255, 0.10);
-      --ink: #f2f5fa;
-      --muted: #a0aec0;
-      --accent: #409cff;
-      --accent-strong: #0a84ff;
-      --accent-soft: rgba(64, 156, 255, .18);
-      --on-accent: #08111f;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 32px 72px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-    html[data-theme="light"] {
-      --accent: #0a84ff;
-      --accent-strong: #0069d9;
-      --accent-soft: rgba(10, 132, 255, .14);
-    }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px;
       background-color: var(--canvas);
       background-image:
-        radial-gradient(ellipse 80% 55% at 12% -8%, rgba(0, 102, 204, 0.14), transparent 62%),
-        radial-gradient(ellipse 68% 48% at 92% 4%, rgba(110, 145, 255, 0.12), transparent 60%),
-        radial-gradient(ellipse 64% 48% at 50% 108%, rgba(56, 189, 248, 0.08), transparent 60%);
+        radial-gradient(ellipse 80% 54% at 14% -10%, rgba(64, 156, 255, 0.18), transparent 62%),
+        radial-gradient(ellipse 65% 48% at 90% 6%, rgba(64, 156, 255, 0.11), transparent 58%),
+        radial-gradient(ellipse 60% 45% at 50% 108%, rgba(10, 132, 255, 0.10), transparent 60%);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
       line-height: 1.5; word-break: keep-all;
       -webkit-font-smoothing: antialiased;
+    }
+    :root[data-theme="light"] body {
+      background-image:
+        radial-gradient(ellipse 80% 55% at 12% -8%, rgba(0, 102, 204, 0.14), transparent 62%),
+        radial-gradient(ellipse 68% 48% at 92% 4%, rgba(110, 145, 255, 0.12), transparent 60%),
+        radial-gradient(ellipse 64% 48% at 50% 108%, rgba(56, 189, 248, 0.08), transparent 60%);
     }
     main {
       width: 100%; max-width: 500px; padding: 32px 28px; border-radius: 26px;

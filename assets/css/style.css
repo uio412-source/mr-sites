@@ -1,5 +1,71 @@
-/* ===== 디자인 토큰 — Apple iOS 26 Liquid Glass (색상·글꼴·유리 표면 통합) ===== */
+/* ===== 디자인 토큰 — Apple iOS 26 Liquid Glass (다크 기본, 라이트 선택 유지) ===== */
 :root {
+  color-scheme: dark;
+  --accent: #58a9ff;
+  --accent-strong: #2c8eff;
+  --accent-soft: rgba(88, 169, 255, .20);
+  --color-canvas: #0a0d14;
+  --color-bg: #151c29;
+  --color-bg-alt: rgba(255, 255, 255, 0.065);
+  --color-text: #f2f5fa;
+  --color-muted: #b0bccf;
+  --color-primary: var(--accent);
+  --color-primary-dark: var(--accent-strong);
+  --color-border: rgba(255, 255, 255, 0.18);
+  --color-hairline: rgba(255, 255, 255, 0.13);
+  --color-action-text: #06101f;
+  --color-success: #3dd68c;
+  --color-warn: #f5b83d;
+  --color-danger: #ff7b7b;
+  --color-lv-tag: #ff75a8;
+  --color-lv-tag-text: #0a0d14;
+  --color-up: #ff7b7b;
+  --color-down: #6cb6ff;
+  --cat-1: var(--accent);
+  --cat-2: #ff9b5e;
+  --cat-3: #3dd68c;
+  --cat-4: #f5b83d;
+  --cat-5: #ff75a8;
+
+  /* 유리 표면 · 다층 그림자 · 8pt 라운드 (다크 기본) */
+  --glass-bg: rgba(26, 34, 50, 0.76);
+  --glass-strong: rgba(20, 27, 40, 0.88);
+  --glass-subtle: rgba(255, 255, 255, 0.065);
+  --glass-hover: rgba(38, 49, 72, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-blur: blur(24px) saturate(180%);
+  --glass-blur-heavy: blur(30px) saturate(190%);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.30), 0 8px 22px rgba(0, 0, 0, 0.26), var(--glass-rim);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.36), 0 18px 42px rgba(0, 0, 0, 0.40), var(--glass-rim);
+  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.48), 0 32px 72px rgba(0, 0, 0, 0.56), var(--glass-rim);
+  --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.44), 0 20px 46px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+  --max-width: 1080px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 180ms;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+
+  /* 차트 색상 (줍줍 지표 · 다크 기본) */
+  --chart-price: #f2f5fa;
+  --chart-s20: #ff9b5e;
+  --chart-s200: var(--accent);
+  --chart-uj: #ff75a8;
+  --chart-zone1: rgba(255, 117, 168, 0.11);
+  --chart-zone2: rgba(255, 117, 168, 0.28);
+  --chart-zone-strip: #ff69aa;
+  --chart-grid: rgba(255, 255, 255, 0.12);
+  --chart-axis: #b0bccf;
+  --lv-low: #6c8ebf;
+  --lv-mid: #a89dff;
+  --lv-high: #ff75a8;
+}
+
+/* 라이트 모드: 사용자가 라이트를 선택했을 때만 적용 */
+:root[data-theme="light"] {
   color-scheme: light;
   --accent: #0a84ff;
   --accent-strong: #0069d9;
@@ -26,30 +92,16 @@
   --cat-3: #096e43;
   --cat-4: #8a4c00;
   --cat-5: #b81456;
-
-  /* 유리 표면 · 다층 그림자 · 8pt 라운드 */
   --glass-bg: rgba(255, 255, 255, 0.68);
   --glass-strong: rgba(255, 255, 255, 0.84);
   --glass-subtle: rgba(255, 255, 255, 0.46);
   --glass-hover: rgba(255, 255, 255, 0.88);
   --glass-border: rgba(255, 255, 255, 0.68);
-  --glass-blur: blur(24px) saturate(180%);
-  --glass-blur-heavy: blur(30px) saturate(190%);
   --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.42);
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.045), 0 6px 18px rgba(15, 23, 42, 0.055), var(--glass-rim);
   --shadow-md: 0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 36px rgba(15, 23, 42, 0.085), var(--glass-rim);
   --shadow-lg: 0 6px 18px rgba(15, 23, 42, 0.08), 0 28px 64px rgba(15, 23, 42, 0.15), var(--glass-rim);
   --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 18px 40px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-
-  --radius: 18px;
-  --radius-sm: 12px;
-  --radius-lg: 24px;
-  --max-width: 1080px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur: 180ms;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-
-  /* 차트 색상 (줍줍 지표) */
   --chart-price: #111827;
   --chart-s20: #d96b16;
   --chart-s200: var(--accent);
@@ -62,117 +114,6 @@
   --lv-low: #6d94c8;
   --lv-mid: #5243c2;
   --lv-high: #b81456;
-}
-
-/* 다크 모드: 시스템 설정을 따르되, 오른쪽 위 버튼으로 고른 값이 우선 */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --accent: #409cff;
-    --accent-strong: #0a84ff;
-    --accent-soft: rgba(64, 156, 255, .18);
-  }
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --color-canvas: #0a0d14;
-    --color-bg: #141a26;
-    --color-bg-alt: rgba(255, 255, 255, 0.06);
-    --color-text: #f2f5fa;
-    --color-muted: #a0aec0;
-    --color-primary: var(--accent);
-    --color-primary-dark: var(--accent-strong);
-    --color-border: rgba(255, 255, 255, 0.14);
-    --color-hairline: rgba(255, 255, 255, 0.10);
-    --color-action-text: #08111f;
-    --color-success: #3dd68c;
-    --color-warn: #f5b83d;
-    --color-danger: #ff7272;
-    --color-lv-tag: #ff75a8;
-    --color-lv-tag-text: #0a0d14;
-    --color-up: #ff7272;
-    --color-down: #6cb6ff;
-    --cat-1: var(--accent);
-    --cat-2: #ff9b5e;
-    --cat-3: #3dd68c;
-    --cat-4: #f5b83d;
-    --cat-5: #ff75a8;
-    --glass-bg: rgba(24, 31, 46, 0.64);
-    --glass-strong: rgba(18, 24, 36, 0.84);
-    --glass-subtle: rgba(255, 255, 255, 0.055);
-    --glass-hover: rgba(36, 46, 68, 0.78);
-    --glass-border: rgba(255, 255, 255, 0.16);
-    --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28), 0 8px 22px rgba(0, 0, 0, 0.24), var(--glass-rim);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.34), 0 18px 42px rgba(0, 0, 0, 0.38), var(--glass-rim);
-    --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.48), 0 32px 72px rgba(0, 0, 0, 0.56), var(--glass-rim);
-    --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.42), 0 20px 46px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-    --chart-price: #f2f5fa;
-    --chart-s20: #ff9b5e;
-    --chart-s200: var(--accent);
-    --chart-uj: #ff75a8;
-    --chart-zone1: rgba(255, 117, 168, 0.11);
-    --chart-zone2: rgba(255, 117, 168, 0.28);
-    --chart-zone-strip: #ff69aa;
-    --chart-grid: rgba(255, 255, 255, 0.10);
-    --chart-axis: #9aa8bd;
-    --lv-low: #6c8ebf;
-    --lv-mid: #a89dff;
-    --lv-high: #ff75a8;
-  }
-}
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --accent: #409cff;
-  --accent-strong: #0a84ff;
-  --accent-soft: rgba(64, 156, 255, .18);
-  --color-canvas: #0a0d14;
-  --color-bg: #141a26;
-  --color-bg-alt: rgba(255, 255, 255, 0.06);
-  --color-text: #f2f5fa;
-  --color-muted: #a0aec0;
-  --color-primary: var(--accent);
-  --color-primary-dark: var(--accent-strong);
-  --color-border: rgba(255, 255, 255, 0.14);
-  --color-hairline: rgba(255, 255, 255, 0.10);
-  --color-action-text: #08111f;
-  --color-success: #3dd68c;
-  --color-warn: #f5b83d;
-  --color-danger: #ff7272;
-  --color-lv-tag: #ff75a8;
-  --color-lv-tag-text: #0a0d14;
-  --color-up: #ff7272;
-  --color-down: #6cb6ff;
-  --cat-1: var(--accent);
-  --cat-2: #ff9b5e;
-  --cat-3: #3dd68c;
-  --cat-4: #f5b83d;
-  --cat-5: #ff75a8;
-  --glass-bg: rgba(24, 31, 46, 0.64);
-  --glass-strong: rgba(18, 24, 36, 0.84);
-  --glass-subtle: rgba(255, 255, 255, 0.055);
-  --glass-hover: rgba(36, 46, 68, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28), 0 8px 22px rgba(0, 0, 0, 0.24), var(--glass-rim);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.34), 0 18px 42px rgba(0, 0, 0, 0.38), var(--glass-rim);
-  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.48), 0 32px 72px rgba(0, 0, 0, 0.56), var(--glass-rim);
-  --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.42), 0 20px 46px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  --chart-price: #f2f5fa;
-  --chart-s20: #ff9b5e;
-  --chart-s200: var(--accent);
-  --chart-uj: #ff75a8;
-  --chart-zone1: rgba(255, 117, 168, 0.11);
-  --chart-zone2: rgba(255, 117, 168, 0.28);
-  --chart-zone-strip: #ff69aa;
-  --chart-grid: rgba(255, 255, 255, 0.10);
-  --chart-axis: #9aa8bd;
-  --lv-low: #6c8ebf;
-  --lv-mid: #a89dff;
-  --lv-high: #ff75a8;
-}
-html[data-theme="light"] {
-  --accent: #0a84ff;
-  --accent-strong: #0069d9;
-  --accent-soft: rgba(10, 132, 255, .14);
 }
 
 /* ===== 기본 · 캔버스 · 스크롤바 · 포커스 링 ===== */
@@ -194,25 +135,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--color-canvas);
   background-image:
-    radial-gradient(ellipse 80% 52% at 10% -8%, rgba(10, 132, 255, 0.12), transparent 62%),
-    radial-gradient(ellipse 68% 48% at 92% 4%, rgba(10, 132, 255, 0.08), transparent 60%),
-    radial-gradient(ellipse 64% 48% at 50% 108%, rgba(56, 189, 248, 0.08), transparent 60%);
-  background-attachment: fixed;
-  min-height: 100dvh;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body {
-    background-image:
-      radial-gradient(ellipse 80% 54% at 14% -10%, rgba(64, 156, 255, 0.18), transparent 62%),
-      radial-gradient(ellipse 65% 48% at 90% 6%, rgba(64, 156, 255, 0.11), transparent 58%),
-      radial-gradient(ellipse 60% 45% at 50% 108%, rgba(10, 132, 255, 0.10), transparent 60%);
-  }
-}
-:root[data-theme="dark"] body {
-  background-image:
     radial-gradient(ellipse 80% 54% at 14% -10%, rgba(64, 156, 255, 0.18), transparent 62%),
     radial-gradient(ellipse 65% 48% at 90% 6%, rgba(64, 156, 255, 0.11), transparent 58%),
     radial-gradient(ellipse 60% 45% at 50% 108%, rgba(10, 132, 255, 0.10), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+:root[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 80% 52% at 10% -8%, rgba(10, 132, 255, 0.12), transparent 62%),
+    radial-gradient(ellipse 68% 48% at 92% 4%, rgba(10, 132, 255, 0.08), transparent 60%),
+    radial-gradient(ellipse 64% 48% at 50% 108%, rgba(56, 189, 248, 0.08), transparent 60%);
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -316,13 +249,10 @@ option { background-color: var(--color-bg); color: var(--color-text); }
 }
 .theme-btn:active { transform: scale(0.95); }
 .theme-btn svg { width: 19px; height: 19px; stroke-width: 1.6; }
-.theme-btn .moon { display: none; }
-:root[data-theme="dark"] .theme-btn .sun { display: none; }
-:root[data-theme="dark"] .theme-btn .moon { display: inline; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-btn .sun { display: none; }
-  :root:not([data-theme="light"]) .theme-btn .moon { display: inline; }
-}
+.theme-btn .sun { display: none; }
+.theme-btn .moon { display: inline; }
+:root[data-theme="light"] .theme-btn .sun { display: inline; }
+:root[data-theme="light"] .theme-btn .moon { display: none; }
 
 /* 사이트 전환 (로고 옆 ▾ 버튼 — main.js가 만듦) */
 .site-switch { position: relative; display: flex; align-items: center; gap: 0; flex-shrink: 0; }
