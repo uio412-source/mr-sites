@@ -41,7 +41,7 @@
 .ep-info em { font-style: normal; }
 .ep-info b svg { display: inline; vertical-align: middle; color: var(--mc-primary); }
 .ep-period { grid-area: 1 / 2 / 3 / 3; font-variant-numeric: tabular-nums; }
-.ep-toggle { justify-content: center; width: 56px; min-height: 48px; color: var(--mc-muted); }
+.ep-toggle { justify-content: center; width: 56px; min-width: 44px; min-height: 48px; color: var(--mc-muted); }
 .ep-toggle svg { transition: transform 200ms var(--mc-ease), color 200ms var(--mc-ease); }
 .ep-row[data-open=true] .ep-toggle svg { transform: rotate(180deg); color: var(--mc-primary); }
 .ep-row[data-open=true] { background: color-mix(in srgb, var(--mc-primary) 6%, transparent); }

@@ -9,7 +9,7 @@
   <title>페이지를 찾을 수 없습니다 | Mr. Cards &amp; Pay · Mr. Stocks · Mr. Savings · Mr. Hotels · Mr. Travel</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/mr-sites/assets/img/favicon.svg" type="image/svg+xml">
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>(function(){var mq=window.matchMedia("(prefers-color-scheme: dark)");function sync(){var t=document.documentElement.dataset.theme;var c=(t?t==="dark":mq.matches)?"#0a0d14":"#eef2f8";document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){if(t){m.content=c}else{var md=m.getAttribute("media")||"";m.content=md.indexOf("dark")>=0?"#0a0d14":md.indexOf("light")>=0?"#eef2f8":c}})}try{var saved=localStorage.getItem("theme");if(saved)document.documentElement.dataset.theme=saved}catch(e){}sync();if(mq.addEventListener)mq.addEventListener("change",sync)})();</script>
   <style>
     :root {
       color-scheme: light;
@@ -21,11 +21,18 @@
       --hairline: rgba(15, 23, 42, 0.09);
       --ink: #111827;
       --muted: #4b5565;
-      --accent: #005cc5;
+      --accent: #0a84ff;
+      --accent-strong: #0069d9;
+      --accent-soft: rgba(10, 132, 255, .14);
       --on-accent: #ffffff;
       --shadow: 0 6px 18px rgba(15, 23, 42, 0.07), 0 28px 64px rgba(15, 23, 42, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.92);
     }
     @media (prefers-color-scheme: dark) {
+      :root {
+        --accent: #409cff;
+        --accent-strong: #0a84ff;
+        --accent-soft: rgba(64, 156, 255, .18);
+      }
       :root:not([data-theme="light"]) {
         color-scheme: dark;
         --canvas: #0a0d14;
@@ -36,12 +43,11 @@
         --hairline: rgba(255, 255, 255, 0.10);
         --ink: #f2f5fa;
         --muted: #a0aec0;
-        --accent: #58a6ff;
         --on-accent: #08111f;
         --shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 32px 72px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       }
     }
-    :root[data-theme="dark"] {
+    html[data-theme="dark"] {
       color-scheme: dark;
       --canvas: #0a0d14;
       --glass: rgba(24, 31, 46, 0.68);
@@ -51,9 +57,16 @@
       --hairline: rgba(255, 255, 255, 0.10);
       --ink: #f2f5fa;
       --muted: #a0aec0;
-      --accent: #58a6ff;
+      --accent: #409cff;
+      --accent-strong: #0a84ff;
+      --accent-soft: rgba(64, 156, 255, .18);
       --on-accent: #08111f;
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 32px 72px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    html[data-theme="light"] {
+      --accent: #0a84ff;
+      --accent-strong: #0069d9;
+      --accent-soft: rgba(10, 132, 255, .14);
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {

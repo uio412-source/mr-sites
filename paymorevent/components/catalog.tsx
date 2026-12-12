@@ -49,6 +49,16 @@ const whyFor = (c: Card, t: string) => t === '호텔 등급' ? hotelTier(c) : (E
 const EXPLAINED = new Set<string>(['호텔 등급', ...ELIGIBILITY_THEMES]);
 const PAGE = 30;
 const PAUSE_CARD_TICKERS_KEY = 'mrcards.pause-card-tickers';
+const FILTER_DRAWER_KEY = 'mrcards.filter-drawer';
+const FEE_OPTIONS: [string, string][] = [['all', '전체'], ['0', '없음'], ['20000', '2만원 이하'], ['50000', '5만원 이하'], ['100000', '10만원 이하']];
+const SPEND_OPTIONS: [string, string][] = [['all', '전체'], ['0', '무실적'], ['300000', '30만원 이하'], ['500000', '50만원 이하']];
+const SORT_LABELS: Record<string, string> = {
+  best: '추천순',
+  picking: '최대 피킹률 높은순',
+  fee: '연회비 낮은순',
+  events: '이벤트 많은순',
+  name: '이름순',
+};
 
 function CardFeatureTicker({features}: {features: string[]}) {
   if (!features.length) return null;
@@ -129,7 +139,16 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
   }, []);
   const [sort, setSort] = useState('best');
   const [more, setMore] = useState(PAGE);
-  const [panel, setPanel] = useState(false);
+  const [panel, setPanel] = useState(() => {
+    try { return sessionStorage.getItem(FILTER_DRAWER_KEY) === '1'; } catch { return false; }
+  });
+  const togglePanel = () => {
+    setPanel(prev => {
+      const next = !prev;
+      try { sessionStorage.setItem(FILTER_DRAWER_KEY, next ? '1' : '0'); } catch { /* session preference still applies */ }
+      return next;
+    });
+  };
   const [tickersPaused, setTickersPaused] = useState(() => {
     try { return localStorage.getItem(PAUSE_CARD_TICKERS_KEY) === '1'; } catch { return false; }
   });
@@ -208,9 +227,39 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
   useEffect(() => setMore(PAGE), [query, themes, issuer, type, fee, spend, brand, kind, withEvents, mineOnly, sort]);
 
   const pickTheme = (t: string) => setThemes(p => t === 'all' ? [] : p.includes(t) ? p.filter(x => x !== t) : [...p, t]);
-  const advanced = [fee, spend, brand, kind].filter(v => v !== 'all').length + Number(withEvents);
-  const anything = !!q || themes.length > 0 || issuer !== 'all' || type !== 'all' || advanced > 0 || mineOnly;
-  const reset = () => { setQ(''); setThemes([]); setIssuer('all'); setType('all'); setFee('all'); setSpend('all'); setBrand('all'); setKind('all'); setWithEvents(false); setMineOnly(false); };
+  const drawerActiveCount =
+    Number(issuer !== 'all') +
+    Number(type !== 'all') +
+    [fee, spend, brand, kind].filter(v => v !== 'all').length +
+    Number(withEvents) +
+    Number(mineOnly) +
+    Number(sort !== 'best');
+  const summaryLabels = useMemo(() => {
+    const items: string[] = [];
+    if (issuer !== 'all') items.push(issuerFilterLabel(issuer));
+    if (type !== 'all') items.push(typeLabel(type));
+    for (const t of themes) items.push(t);
+    if (spend !== 'all') {
+      const label = SPEND_OPTIONS.find(([v]) => v === spend)?.[1];
+      if (label) items.push(spend === '0' ? label : `실적 ${label}`);
+    }
+    if (fee !== 'all') {
+      const label = FEE_OPTIONS.find(([v]) => v === fee)?.[1];
+      if (label) items.push(`연회비 ${label}`);
+    }
+    if (kind !== 'all') items.push(kind);
+    if (brand !== 'all') items.push(brand);
+    if (withEvents) items.push('이벤트 있음');
+    if (mineOnly) items.push('내 지갑');
+    if (sort !== 'best' && SORT_LABELS[sort]) items.push(SORT_LABELS[sort]);
+    return [...new Set(items)];
+  }, [issuer, type, themes, spend, fee, kind, brand, withEvents, mineOnly, sort]);
+  const anything = !!q || summaryLabels.length > 0;
+  const resetFilters = () => {
+    setThemes([]); setIssuer('all'); setType('all'); setFee('all'); setSpend('all');
+    setBrand('all'); setKind('all'); setWithEvents(false); setMineOnly(false); setSort('best');
+  };
+  const reset = () => { setQ(''); resetFilters(); };
   const families = useMemo(() => new Set(cards.map(cardFamilyKey)).size, [cards]);
   const visibleCards = filtered.slice(0, more);
   const hasRollingTicker = visibleCards.some(card => {
@@ -219,39 +268,70 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
   });
 
   return <>
-    <SearchBox value={q} onChange={setQ} placeholder="카드명·혜택 검색 (예: 스타벅스, ㅅㅎ)"/>
-    <div className="mc-filters">
-      <Chips label="혜택" multi items={[{value: 'all', label: '전체'}, ...THEMES.map(t => ({value: t, label: t}))]} value={themes.length ? themes : ['all']} onChange={pickTheme}/>
-      <Chips label="카드사" issuers items={[{value: 'all', label: '전체'}, ...issuerItems(ISSUER_FILTERS)]} value={issuer} onChange={setIssuer}/>
-    </div>
-    <div className="mc-bar">
-      <Tabs label="카드 종류" items={[{value: 'all', label: '전체'}, {value: 'credit', label: '신용'}, {value: 'debit', label: '체크'}, {value: 'prepaid', label: '선불'}]} value={type} onChange={setType}/>
-      <button type="button" className="mc-btn" aria-expanded={panel} onClick={() => setPanel(p => !p)}>필터{advanced > 0 && <b>{advanced}</b>}</button>
-      <button type="button" className="mc-btn mc-mine-btn" aria-pressed={mineOnly} onClick={() => setMineOnly(v => !v)}><Wallet aria-hidden="true"/>내 지갑 카드만{wallet.length > 0 ? ` (${wallet.length})` : ''}</button>
-      {anything && <button type="button" className="mc-link" onClick={reset}>초기화</button>}
-    </div>
-    {panel && <div className="mc-panel">
-      <Field label="연회비" value={fee} set={setFee} options={[['all', '전체'], ['0', '없음'], ['20000', '2만원 이하'], ['50000', '5만원 이하'], ['100000', '10만원 이하']]}/>
-      <Field label="전월실적" value={spend} set={setSpend} options={[['all', '전체'], ['0', '무실적'], ['300000', '30만원 이하'], ['500000', '50만원 이하']]}/>
-      <Field label="혜택 방식" value={kind} set={setKind} options={[['all', '전체'], ...BENEFIT_KINDS.map(k => [k, k] as [string, string])]}/>
-      <Field label="브랜드" value={brand} set={setBrand} options={[['all', '전체'], ...brands.map(b => [b, b] as [string, string])]}/>
-      <label className="mc-check"><input type="checkbox" checked={withEvents} onChange={e => setWithEvents(e.target.checked)}/>진행 중 이벤트 있는 카드만</label>
-    </div>}
-    {themes.includes('호텔 발레') && <p className="mc-note">서울 호텔별로 어떤 카드가 되는지는 <a href={sitePath('../hotels/valet.html')}>Mr. Hotels 발레파킹 지도</a>에서 볼 수 있어요.</p>}
-
-    <div className="mc-listhead">
-      <span className="mc-count">{filtered.length.toLocaleString('ko-KR')}<small>/{families.toLocaleString('ko-KR')}종</small></span>
-      <div className="mc-list-tools">
+    <div className="mc-toolbar">
+      <SearchBox value={q} onChange={setQ} placeholder="카드명·혜택 검색 (예: 스타벅스, ㅅㅎ)"/>
+      <div className="mc-toolbar-act">
+        <button
+          type="button"
+          className="mc-btn mc-filter-toggle"
+          aria-expanded={panel}
+          aria-controls="mc-filter-drawer"
+          onClick={togglePanel}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 6h16M7 12h10M10 18h4"/>
+          </svg>
+          필터
+          {drawerActiveCount > 0 && <b>{drawerActiveCount}</b>}
+        </button>
         {hasRollingTicker && <button type="button" className="mc-ticker-toggle" aria-label="카드 특징 자막 일시정지" aria-pressed={tickersPaused} title={tickersPaused ? '카드 특징 자막 재생' : '카드 특징 자막 일시정지'} onClick={toggleTickers}>
           {tickersPaused ? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             : <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5v14M15 5v14"/></svg>}
         </button>}
-        <select className="mc-select" aria-label="정렬" value={sort} onChange={e => setSort(e.target.value)}>
-          <option value="best">{q ? '검색 정확도순' : '추천순'}</option><option value="picking">최대 피킹률 높은순</option>
-          <option value="fee">연회비 낮은순</option><option value="events">이벤트 많은순</option><option value="name">이름순</option>
-        </select>
+        <span className="mc-count">{filtered.length.toLocaleString('ko-KR')}<small>/{families.toLocaleString('ko-KR')}종</small></span>
       </div>
     </div>
+    <div className="mc-filters mc-filters-compact">
+      <Chips label="혜택" multi items={[{value: 'all', label: '전체'}, ...THEMES.map(t => ({value: t, label: t}))]} value={themes.length ? themes : ['all']} onChange={pickTheme}/>
+    </div>
+    {!panel && summaryLabels.length > 0 && <div className="mc-active-summary" role="region" aria-label="선택된 필터">
+      <div className="mc-summary-chip">
+        <span className="mc-summary-text">{summaryLabels.join(' · ')}</span>
+        <button type="button" className="mc-summary-clear" aria-label="선택된 필터 해제" onClick={resetFilters}>해제</button>
+      </div>
+    </div>}
+    <div id="mc-filter-drawer" className="mc-drawer" data-open={panel} aria-hidden={!panel} inert={!panel ? true : undefined}>
+      <div className="mc-drawer-inner">
+        <div className="mc-drawer-body">
+          <div className="mc-filters mc-drawer-issuers">
+            <Chips label="카드사" issuers items={[{value: 'all', label: '전체'}, ...issuerItems(ISSUER_FILTERS)]} value={issuer} onChange={setIssuer}/>
+          </div>
+          <div className="mc-drawer-row">
+            <Tabs label="카드 종류" items={[{value: 'all', label: '전체'}, {value: 'credit', label: '신용'}, {value: 'debit', label: '체크'}, {value: 'prepaid', label: '선불'}]} value={type} onChange={setType}/>
+            <button type="button" className="mc-btn mc-mine-btn" aria-pressed={mineOnly} onClick={() => setMineOnly(v => !v)}><Wallet aria-hidden="true"/>내 지갑 카드만{wallet.length > 0 ? ` (${wallet.length})` : ''}</button>
+            {anything && <button type="button" className="mc-link" onClick={reset}>초기화</button>}
+          </div>
+          <div className="mc-drawer-fields">
+            <label className="mc-field">
+              <span>정렬</span>
+              <select aria-label="정렬" value={sort} onChange={e => setSort(e.target.value)}>
+                <option value="best">{q ? '검색 정확도순' : '추천순'}</option>
+                <option value="picking">최대 피킹률 높은순</option>
+                <option value="fee">연회비 낮은순</option>
+                <option value="events">이벤트 많은순</option>
+                <option value="name">이름순</option>
+              </select>
+            </label>
+            <Field label="연회비" value={fee} set={setFee} options={FEE_OPTIONS}/>
+            <Field label="전월실적" value={spend} set={setSpend} options={SPEND_OPTIONS}/>
+            <Field label="혜택 방식" value={kind} set={setKind} options={[['all', '전체'], ...BENEFIT_KINDS.map(k => [k, k] as [string, string])]}/>
+            <Field label="브랜드" value={brand} set={setBrand} options={[['all', '전체'], ...brands.map(b => [b, b] as [string, string])]}/>
+            <label className="mc-check"><input type="checkbox" checked={withEvents} onChange={e => setWithEvents(e.target.checked)}/>진행 중 이벤트 있는 카드만</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    {themes.includes('호텔 발레') && <p className="mc-note">서울 호텔별로 어떤 카드가 되는지는 <a href={sitePath('../hotels/valet.html')}>Mr. Hotels 발레파킹 지도</a>에서 볼 수 있어요.</p>}
     <AdSlot placement="list"/>
     {filtered.length ? <div className="mc-rows" data-tickers-paused={tickersPaused || undefined}>{visibleCards.map(c => {
       const m = meta.get(c.id)!;

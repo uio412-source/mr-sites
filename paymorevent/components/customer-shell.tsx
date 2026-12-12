@@ -75,6 +75,22 @@ function SiteSwitch() {
 }
 
 // 다크/라이트 전환: Mr. Stocks와 같은 저장값(localStorage "theme")을 같이 씀
+function syncThemeColorMeta() {
+  const explicit = document.documentElement.dataset.theme;
+  const dark = explicit ? explicit === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const active = dark ? '#0a0d14' : '#eef2f8';
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(meta => {
+    if (explicit) {
+      meta.content = active;
+    } else {
+      const media = meta.getAttribute('media') ?? '';
+      if (media.includes('dark')) meta.content = '#0a0d14';
+      else if (media.includes('light')) meta.content = '#eef2f8';
+      else meta.content = active;
+    }
+  });
+}
+
 function ThemeButton() {
   const isDark = () => {
     const theme = document.documentElement.dataset.theme;
@@ -82,8 +98,9 @@ function ThemeButton() {
   };
   const [dark, setDark] = useState(isDark);
   useEffect(() => {
+    syncThemeColorMeta();
     const media = matchMedia('(prefers-color-scheme: dark)');
-    const sync = () => setDark(isDark());
+    const sync = () => { setDark(isDark()); syncThemeColorMeta(); };
     media.addEventListener('change', sync);
     return () => media.removeEventListener('change', sync);
   }, []);
@@ -92,6 +109,7 @@ function ThemeButton() {
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch { /* 저장 못 해도 이번 화면에는 적용 */ }
     setDark(next === 'dark');
+    syncThemeColorMeta();
   };
   return <button type="button" className="theme-btn" onClick={toggle} aria-label={dark ? '라이트 모드로 전환' : '다크 모드로 전환'} title="다크/라이트 모드">
     <svg className="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>

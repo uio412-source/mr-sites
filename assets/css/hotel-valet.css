@@ -33,7 +33,7 @@
 .hv-iss { display: flex; gap: 6px; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
 .hv-iss::-webkit-scrollbar { display: none; }
 .hv-iss button {
-  flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 13px 6px 8px; border-radius: 999px; cursor: pointer;
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 8px; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--glass-border); background: var(--glass-bg); box-shadow: var(--shadow-sm);
   color: var(--color-text); font: inherit; font-size: .84rem; font-weight: 700;
   transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
@@ -89,7 +89,7 @@
 .hv-m-name b { font-size: .94rem; }
 .hv-m-name small { font-size: .76rem; color: var(--color-muted); line-height: 1.45; }
 .hv-x {
-  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass-subtle); color: var(--color-muted);
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass-subtle); color: var(--color-muted);
   font-size: 1.1rem; line-height: 1; cursor: pointer; flex-shrink: 0;
 }
 .hv-m-ctl { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px; }
@@ -123,7 +123,7 @@
 .hv-gus { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .hv-gus::-webkit-scrollbar { display: none; }
 .hv-gus button {
-  flex-shrink: 0; min-height: 38px; font: inherit; font-size: .82rem; font-weight: 700; padding: 6px 13px; border-radius: 999px; cursor: pointer;
+  flex-shrink: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 700; padding: 0 16px; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--glass-border); background: var(--glass-bg); box-shadow: var(--shadow-sm); color: var(--color-text);
   transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
@@ -163,37 +163,53 @@
 @media (hover: hover) { .hv-map .hm-gu:hover { fill: color-mix(in srgb, var(--color-text) 6%, transparent); } }
 .hv-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .hv-pin, .hv-bub, .hv-gl, .hv-ringbg { position: absolute; left: 0; top: 0; will-change: transform; }
-.hv-pin, .hv-bub { pointer-events: auto; cursor: pointer; font: inherit; padding: 0; }
-.hv-pin {
-  width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid var(--color-bg);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .28); background: var(--color-primary);
+.hv-pin, .hv-bub {
+  pointer-events: auto; cursor: pointer; font: inherit;
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin: -22px 0 0 -22px; padding: 16px;
+  border: 0; border-radius: 50%; background: transparent; box-shadow: none;
+  display: grid; place-items: center;
 }
-.hv-pin::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
-.hv-pin.clean { background: var(--color-success); }
-.hv-pin.cond { background: var(--color-bg); border: 3.5px solid var(--color-success); }
-.hv-pin.spend { background: var(--color-bg); border: 3.5px solid var(--color-warn); }
-.hv-pin.off { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--color-muted); opacity: .55; box-shadow: none; }
-.hv-pin.any { background: var(--color-primary); }
-.hv-pin.sel { z-index: 3; box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-text); }
+.hv-pin::before, .hv-bub::before {
+  content: ""; display: block; width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--color-bg); background: var(--accent); box-shadow: none;
+  transition: transform var(--dur) var(--ease);
+}
+.hv-pin.clean::before, .hv-bub.clean::before { background: var(--color-success); }
+.hv-pin.cond::before, .hv-bub.cond::before { background: var(--color-bg); border: 2.5px solid var(--color-success); }
+.hv-pin.spend::before, .hv-bub.spend::before { background: var(--color-bg); border: 2.5px solid var(--color-warn); }
+.hv-pin.off::before, .hv-bub.off::before { background: var(--color-muted); opacity: .55; }
+.hv-pin.any::before, .hv-bub.any::before { background: var(--accent); }
+.hv-pin.sel, .hv-pin:focus-visible, .hv-bub:focus-visible { z-index: 3; }
+.hv-pin.sel::before, .hv-pin:focus-visible::before, .hv-bub:focus-visible::before { transform: scale(1.15); }
 .hv-pin span {
-  position: absolute; top: 50%; left: calc(100% + 4px); transform: translateY(-50%); white-space: nowrap; pointer-events: none;
-  font-size: .7rem; font-weight: 800; color: var(--color-text); padding: 1px 5px; border-radius: 6px; line-height: 1.45;
+  position: absolute; top: 50%; left: calc(50% + 10px); transform: translateY(-50%); white-space: nowrap; pointer-events: none;
+  font-size: 11px; font-weight: 700; color: var(--color-text); padding: 1px 5px; border-radius: 6px; line-height: 1.45;
   background: var(--glass-strong);
 }
-.hv-pin.lp-l span { left: auto; right: calc(100% + 4px); }
-.hv-pin.lp-b span { top: calc(100% + 3px); left: 50%; transform: translateX(-50%); }
-.hv-pin.lp-t span { top: auto; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); }
-.hv-pin.sel span { font-weight: 900; }
-.hv-bub {
-  width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 2px solid var(--color-bg); display: grid; place-items: center;
-  color: var(--color-action-text); background: var(--color-primary); box-shadow: 0 3px 10px rgba(0, 0, 0, .28);
+.hv-pin.lp-l span { left: auto; right: calc(50% + 10px); }
+.hv-pin.lp-b span { top: calc(50% + 9px); left: 50%; transform: translateX(-50%); }
+.hv-pin.lp-t span { top: auto; bottom: calc(50% + 9px); left: 50%; transform: translateX(-50%); }
+.hv-pin.sel span { font-weight: 800; }
+.hv-bub b {
+  position: absolute; bottom: calc(50% + 9px); left: 50%; transform: translateX(-50%);
+  font-size: 11px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums;
+  color: var(--accent); background: var(--glass-strong);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--glass-border));
+  padding: 0 5px; border-radius: 999px; white-space: nowrap; pointer-events: none;
 }
-.hv-bub b { font-size: .78rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
-.hv-bub.clean { background: var(--color-success); }
-.hv-bub.cond { background: var(--color-bg); color: var(--color-success); border: 3px solid var(--color-success); }
-.hv-bub.spend { background: var(--color-bg); color: var(--color-warn); border: 3px solid var(--color-warn); }
-.hv-bub.off { background: var(--color-muted); opacity: .7; }
-@media (hover: hover) { .hv-pin:hover, .hv-bub:hover { filter: brightness(1.08); z-index: 2; } }
+.hv-bub.clean b, .hv-bub.cond b { color: var(--color-success); border-color: color-mix(in srgb, var(--color-success) 30%, var(--glass-border)); }
+.hv-bub.spend b { color: var(--color-warn); border-color: color-mix(in srgb, var(--color-warn) 30%, var(--glass-border)); }
+.hv-bub.off b { color: var(--color-muted); border-color: var(--color-hairline); }
+@media (hover: hover) {
+  .hv-pin:hover, .hv-bub:hover { z-index: 2; }
+  .hv-pin:hover::before, .hv-bub:hover::before { transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv-pin::before, .hv-bub::before,
+  .hv-pin.sel::before, .hv-pin:hover::before, .hv-bub:hover::before {
+    transform: none; transition: none;
+  }
+}
 .hv-ringbg {
   translate: -50% -50%; border-radius: 50%; pointer-events: none;
   border: 1.5px dashed color-mix(in srgb, var(--color-text) 28%, transparent); background: color-mix(in srgb, var(--color-bg) 55%, transparent);
@@ -215,7 +231,7 @@
 .hv-pop-top { display: flex; align-items: center; gap: 8px; }
 .hv-pop-top b { font-size: .92rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hv-pop-top .hv-pill { font-size: .72rem; padding: 2px 9px; }
-.hv-pop-x { margin-left: auto; width: 34px; height: 34px; flex: none; border-radius: 50%; border: 0; background: var(--glass-subtle); color: var(--color-muted); font-size: 1rem; line-height: 1; cursor: pointer; }
+.hv-pop-x { margin-left: auto; width: 44px; height: 44px; min-width: 44px; min-height: 44px; flex: none; border-radius: 50%; border: 0; background: var(--glass-subtle); color: var(--color-muted); font-size: 1rem; line-height: 1; cursor: pointer; }
 .hv-pop small { font-size: .76rem; color: var(--color-muted); line-height: 1.45; }
 .hv-pop-go {
   align-self: flex-start; margin-top: 4px; min-height: 36px; font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer;

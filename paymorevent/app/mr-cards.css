@@ -2,6 +2,9 @@
    Mr. Stocks(assets/css/style.css)와 동일한 토큰·유리 표면·헤더·탭바·타이포그래피 체계 */
 :root {
   color-scheme: light;
+  --accent: #0a84ff;
+  --accent-strong: #0069d9;
+  --accent-soft: rgba(10, 132, 255, .14);
   /* 배경 캔버스 · 유리 표면 (라이트) */
   --mc-canvas: #eef2f8;
   --mc-bg: #ffffff;
@@ -19,20 +22,20 @@
   --mc-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.045), 0 6px 18px rgba(15, 23, 42, 0.055), var(--mc-rim);
   --mc-shadow-md: 0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 36px rgba(15, 23, 42, 0.085), var(--mc-rim);
   --mc-shadow-lg: 0 6px 18px rgba(15, 23, 42, 0.08), 0 28px 64px rgba(15, 23, 42, 0.15), var(--mc-rim);
-  --mc-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 18px 40px rgba(0, 92, 197, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --mc-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 18px 40px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.96);
 
   /* 타이포 · 포인트 1색 · 상태색 (모두 WCAG AA 4.5:1 이상 검증) */
   --mc-text: #111827;
   --mc-muted: #4b5565;
-  --mc-primary: #005cc5;
-  --mc-primary-dark: #004499;
+  --mc-primary: var(--accent);
+  --mc-primary-dark: var(--accent-strong);
   --mc-on-primary: #ffffff;
   --mc-success: #096e43;
   --mc-warn: #8a4c00;
   --mc-danger: #bc1c22;
 
   /* 호환 강조색 변수 (상태색 + 최소 카테고리 톤, 4.5:1+) */
-  --mc-blue: #005cc5;
+  --mc-blue: var(--accent);
   --mc-orange: #b54708;
   --mc-green: #096e43;
   --mc-yellow: #8a4c00;
@@ -64,6 +67,11 @@
 
 /* 다크 유리 표면·그림자 토큰 (색상 토큰은 mr-cards-dark.css와 동기화) */
 @media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #409cff;
+    --accent-strong: #0a84ff;
+    --accent-soft: rgba(64, 156, 255, .18);
+  }
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --mc-canvas: #0a0d14;
@@ -77,11 +85,14 @@
     --mc-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28), 0 8px 22px rgba(0, 0, 0, 0.24), var(--mc-rim);
     --mc-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.34), 0 18px 42px rgba(0, 0, 0, 0.38), var(--mc-rim);
     --mc-shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.48), 0 32px 72px rgba(0, 0, 0, 0.56), var(--mc-rim);
-    --mc-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.42), 0 20px 46px rgba(88, 166, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    --mc-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.42), 0 20px 46px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.24);
   }
 }
-:root[data-theme="dark"] {
+html[data-theme="dark"] {
   color-scheme: dark;
+  --accent: #409cff;
+  --accent-strong: #0a84ff;
+  --accent-soft: rgba(64, 156, 255, .18);
   --mc-canvas: #0a0d14;
   --mc-glass: rgba(24, 31, 46, 0.64);
   --mc-glass-strong: rgba(18, 24, 36, 0.84);
@@ -93,7 +104,12 @@
   --mc-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28), 0 8px 22px rgba(0, 0, 0, 0.24), var(--mc-rim);
   --mc-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.34), 0 18px 42px rgba(0, 0, 0, 0.38), var(--mc-rim);
   --mc-shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.48), 0 32px 72px rgba(0, 0, 0, 0.56), var(--mc-rim);
-  --mc-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.42), 0 20px 46px rgba(88, 166, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --mc-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.42), 0 20px 46px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+html[data-theme="light"] {
+  --accent: #0a84ff;
+  --accent-strong: #0069d9;
+  --accent-soft: rgba(10, 132, 255, .14);
 }
 
 /* ----- 전역 캔버스 · 스크롤바 · 포커스 링 ----- */
@@ -111,8 +127,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--mc-canvas);
   background-image:
-    radial-gradient(ellipse 80% 52% at 10% -8%, rgba(0, 102, 204, 0.12), transparent 62%),
-    radial-gradient(ellipse 68% 48% at 92% 4%, rgba(110, 145, 255, 0.11), transparent 60%),
+    radial-gradient(ellipse 80% 52% at 10% -8%, rgba(10, 132, 255, 0.12), transparent 62%),
+    radial-gradient(ellipse 68% 48% at 92% 4%, rgba(10, 132, 255, 0.08), transparent 60%),
     radial-gradient(ellipse 64% 48% at 50% 108%, rgba(56, 189, 248, 0.08), transparent 60%);
   background-attachment: fixed;
   min-height: 100dvh;
@@ -120,16 +136,16 @@ body {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body {
     background-image:
-      radial-gradient(ellipse 80% 54% at 14% -10%, rgba(88, 166, 255, 0.18), transparent 62%),
-      radial-gradient(ellipse 65% 48% at 90% 6%, rgba(114, 108, 255, 0.15), transparent 58%),
-      radial-gradient(ellipse 60% 45% at 50% 108%, rgba(14, 165, 233, 0.10), transparent 60%);
+      radial-gradient(ellipse 80% 54% at 14% -10%, rgba(64, 156, 255, 0.18), transparent 62%),
+      radial-gradient(ellipse 65% 48% at 90% 6%, rgba(64, 156, 255, 0.11), transparent 58%),
+      radial-gradient(ellipse 60% 45% at 50% 108%, rgba(10, 132, 255, 0.10), transparent 60%);
   }
 }
 :root[data-theme="dark"] body {
   background-image:
-    radial-gradient(ellipse 80% 54% at 14% -10%, rgba(88, 166, 255, 0.18), transparent 62%),
-    radial-gradient(ellipse 65% 48% at 90% 6%, rgba(114, 108, 255, 0.15), transparent 58%),
-    radial-gradient(ellipse 60% 45% at 50% 108%, rgba(14, 165, 233, 0.10), transparent 60%);
+    radial-gradient(ellipse 80% 54% at 14% -10%, rgba(64, 156, 255, 0.18), transparent 62%),
+    radial-gradient(ellipse 65% 48% at 90% 6%, rgba(64, 156, 255, 0.11), transparent 58%),
+    radial-gradient(ellipse 60% 45% at 50% 108%, rgba(10, 132, 255, 0.10), transparent 60%);
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -253,7 +269,7 @@ body {
 .mc-head-right { display: flex; align-items: center; gap: 12px; }
 .site-switch { position: relative; display: flex; align-items: center; gap: 0; }
 .site-switch-btn {
-  width: 44px; height: 44px; margin-left: -4px; border: 0; border-radius: 999px; padding: 0; cursor: pointer;
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin-left: -4px; border: 0; border-radius: 999px; padding: 0; cursor: pointer;
   background: transparent; color: var(--mc-muted); display: inline-flex; align-items: center; justify-content: center;
   transition: background var(--mc-dur) var(--mc-ease), color var(--mc-dur) var(--mc-ease), transform var(--mc-dur) var(--mc-ease);
 }
@@ -290,7 +306,7 @@ body {
 .site-switch-menu b span { color: var(--mc-primary); }
 
 .theme-btn {
-  width: 44px; height: 44px; border-radius: 50%; flex: none;
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%; flex: none;
   border: 1px solid var(--mc-glass-border);
   background: var(--mc-glass);
   backdrop-filter: blur(16px) saturate(180%);

@@ -197,7 +197,7 @@
 .sheet-head h2 { font-size: 1.1rem; font-weight: 800; margin: 0; letter-spacing: -.02em; }
 .sheet-x {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; border: 1px solid var(--glass-border); border-radius: 50%; flex-shrink: 0;
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px; border: 1px solid var(--glass-border); border-radius: 50%; flex-shrink: 0;
   background: var(--glass-subtle); color: var(--color-text); cursor: pointer; font: inherit;
   transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
@@ -360,7 +360,7 @@ body.cm-on .wl-breadth, body.cm-on .wl-layout, body.cm-on .wl-sub { display: non
 .cm-head { padding: 14px 16px 12px; }
 .cm-row1 { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .cm-nav {
-  width: 40px; height: 40px; flex: none; padding: 0; border: 0; border-radius: 12px; background: transparent;
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px; flex: none; padding: 0; border: 0; border-radius: 12px; background: transparent;
   color: var(--color-muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }

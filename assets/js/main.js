@@ -18,21 +18,38 @@ const siteRoot = subSite ? "../" : "";
 
 // ---------- 공통: 다크/라이트 모드 전환 (선택은 이 브라우저에만 저장) ----------
 document.addEventListener("DOMContentLoaded", () => {
-  const btn = document.getElementById("theme-btn");
-  if (!btn) return;
   const root = document.documentElement;
   const sysDark = window.matchMedia("(prefers-color-scheme: dark)");
   const current = () => root.dataset.theme || (sysDark.matches ? "dark" : "light");
-  const label = () => btn.setAttribute("aria-label", current() === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+  const syncThemeColor = () => {
+    const explicit = root.dataset.theme;
+    const active = current() === "dark" ? "#0a0d14" : "#eef2f8";
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      if (explicit) {
+        m.setAttribute("content", active);
+      } else {
+        const media = m.getAttribute("media") || "";
+        if (media.includes("dark")) m.setAttribute("content", "#0a0d14");
+        else if (media.includes("light")) m.setAttribute("content", "#eef2f8");
+        else m.setAttribute("content", active);
+      }
+    });
+  };
+  syncThemeColor();
+  const btn = document.getElementById("theme-btn");
+  const label = () => btn && btn.setAttribute("aria-label", current() === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
   label();
-  btn.addEventListener("click", () => {
-    const next = current() === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch (e) {}
-    label();
-    window.dispatchEvent(new Event("themechange"));
-  });
-  sysDark.addEventListener("change", () => { label(); window.dispatchEvent(new Event("themechange")); });
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const next = current() === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      label();
+      syncThemeColor();
+      window.dispatchEvent(new Event("themechange"));
+    });
+  }
+  sysDark.addEventListener("change", () => { label(); syncThemeColor(); window.dispatchEvent(new Event("themechange")); });
 });
 
 // ---------- 공통: 사이트 전환 (Stocks·Savings·Hotels·Travel). Mr.Cards & Pay 메뉴는 paymorevent/components/customer-shell.tsx ----------
