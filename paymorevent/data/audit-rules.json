@@ -1,7 +1,7 @@
 {
  "cards": 1579,
- "withSpendExclusions": 1155,
- "withBenefitExclusions": 1175,
+ "withSpendExclusions": 1153,
+ "withBenefitExclusions": 1173,
  "discountExcluded": [],
  "grossSaleExcluded": 1569,
  "includedException": 10,
