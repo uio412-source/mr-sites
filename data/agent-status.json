@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T06:24:47+09:00",
+  "generatedAt": "2026-12-15T07:29:34+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": false,
@@ -7,7 +7,7 @@
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-15T06:24:46+09:00",
+      "updatedAt": "2026-12-15T07:28:35+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 1018,
@@ -16,6 +16,12 @@
         "mergedAtKST": "2026-12-14 19:39"
       },
       "runs": [
+        {
+          "at": "2026-12-15T07:28:35+09:00",
+          "kind": "stocks-ui",
+          "summary": "인사이트 증시상황에 수페TV(@supe-tv) 추가. 공개 RSS와 영상 본문으로 4편의 요약을 4줄씩 확인. 320·360·390·768·1440px에서 채널 5개·영상 20개 전환 및 데스크톱 끝 두 탭 선택 유지 확인.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-15T06:24:46+09:00",
           "kind": "cards-picking",
@@ -2181,7 +2187,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 286.9,
+      "ageHours": 288.0,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
