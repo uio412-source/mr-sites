@@ -1,584 +1,585 @@
 {
- "updated": "2026-12-16",
- "note": "체인 공식 프로모션 페이지와 약관을 확인해 요약했습니다. endsAt(마지막 투숙일 또는 예약 마감)이 지나면 화면에서 자동으로 숨깁니다.",
- "events": [
-  {
-   "id": "hilton-more-points-to-play-2026",
-   "program": "hilton",
-   "brand": "Hilton Honors",
-   "title": "More Points to Play 보너스 포인트",
-   "benefit": "숙박 1회당 1,000P · 럭셔리·라이프스타일·리조트 3,000P",
-   "kind": "포인트",
-   "register": true,
-   "stayFrom": "2026-10-15",
-   "stayTo": "2026-12-31",
-   "endsAt": "2026-12-31",
-   "region": "전 세계 힐튼",
-   "points": [
-    "체크아웃 전에 프로모션 등록한 회원만 적립",
-    "1박 숙박도 1회로 인정되어 짧게 여러 번 묵을수록 유리",
-    "콘래드 서울은 럭셔리 브랜드라 3,000P 대상",
-    "보너스는 체크아웃 후 6~8주 안에 들어옴, 제3자 사이트 예약 제외"
-   ],
-   "url": "https://www.hilton.com/en/offers/"
-  },
-  {
-   "id": "ihg-4q-2x3x-2026",
-   "program": "ihg",
-   "brand": "IHG One Rewards",
-   "title": "4분기 포인트 2배·3배",
-   "benefit": "두 번째 숙박부터 포인트 2배 · 앱 예약은 3배",
-   "kind": "포인트",
-   "register": true,
-   "stayFrom": "2026-10-01",
-   "stayTo": "2026-12-31",
-   "endsAt": "2026-12-31",
-   "region": "전 세계 IHG",
-   "points": [
-    "등록 후 완료한 숙박만 인정, 첫 숙박은 보너스 없음",
-    "IHG 앱·위챗·라인으로 예약하면 3배, 그 외 직접 예약은 2배",
-    "1박 US$30 초과 요금만 대상, 적립 한도 없음",
-    "리워드 숙박·포인트+현금·제3자 예약 제외"
-   ],
-   "url": "https://www.ihg.com/content/kr/ko/offers"
-  },
-  {
-   "id": "accor-seoul-gangnam-cinema",
-   "program": "accor",
-   "brand": "ALL Accor",
-   "title": "이비스 스타일 앰배서더 서울 강남 시네마 스테이",
-   "benefit": "객실 + 식사 + 영화(모노플렉스) 패키지",
-   "kind": "서울 패키지",
-   "register": false,
-   "region": "서울 강남",
-   "points": [
-    "객실에 다이닝과 호텔 내 모노플렉스 영화 관람을 묶은 패키지",
-    "판매·투숙 기간과 가격은 예약 화면 기준"
-   ],
-   "url": "https://all.accor.com/a/ko/offers/meapac/hotel-offers/ibis-styles-seoul-gangnam-monoplex-cinema-stay.html"
-  },
-  {
-   "id": "accor-new-hotels-4x",
-   "program": "accor",
-   "brand": "ALL Accor",
-   "title": "신규 오픈 호텔 포인트 4배",
-   "benefit": "신규 오픈 참여 호텔 숙박 1회 리워드 포인트 4배",
-   "kind": "포인트",
-   "register": true,
-   "bookBy": "2027-01-17",
-   "stayFrom": "2026-11-23",
-   "stayTo": "2027-05-16",
-   "endsAt": "2027-05-16",
-   "region": "전 세계 신규 오픈 참여 호텔",
-   "points": [
-    "오퍼 페이지에서 등록한 뒤 예약한 숙박만, 최소 1박·회원 1인 1회",
-    "대상은 약관 4조 신규 호텔 목록뿐(60일마다 갱신), 12월 확인 때 한국 호텔 없음",
-    "공식 채널 직접 예약만. OTA·단체 예약·onefinestay 제외",
-    "클래식 등급 기준 기본 포인트 먼저 적립, 나머지 보너스는 따로 적립"
-   ],
-   "url": "https://all.accor.com/a/ko/offers/hotel-bookings-earn-x4-reward-points.html"
-  },
-  {
-   "id": "marriott-korea-packages",
-   "program": "marriott",
-   "brand": "Marriott Bonvoy",
-   "title": "국내 객실 특가 3종",
-   "benefit": "프리미엄 객실 2박 이상 · 10박 이상 장기 투숙 · 호캉스 패키지",
-   "kind": "서울 패키지",
-   "register": false,
-   "region": "서울 · 대전 · 대구 · 부산 · 제주",
-   "points": [
-    "프리미엄 객실 2박 이상 특가와 10박 이상 장기 투숙 특가",
-    "도시별 참여 호텔 호캉스 패키지",
-    "할인율·기간은 호텔·요금마다 달라 예약 화면에서 확인"
-   ],
-   "url": "https://www.marriott.com/ko/offers.mi"
-  },
-  {
-   "id": "shilla-santas-knock",
-   "program": "other",
-   "brand": "서울신라호텔",
-   "title": "Santa's Knock 크리스마스 패키지",
-   "benefit": "산타 객실 방문 + 베어 키링 + 호텔 크레딧 15만원",
-   "kind": "서울 패키지",
-   "register": false,
-   "stayFrom": "2026-12-18",
-   "stayTo": "2026-12-25",
-   "endsAt": "2026-12-25",
-   "region": "서울신라호텔",
-   "points": [
-    "예약 2026-11-17~12-23, 투숙 2026-12-18~12-25",
-    "리워즈 회원가 791,000원부터, 비회원가 826,000원부터",
-    "산타가 객실을 방문해 편지·선물 전달, 폴라로이드 촬영 포함",
-    "베어 키링 1박당 1개, 호텔 크레딧 15만원(객실 요금 사용 불가)",
-    "체크인 2일 전까지 예약, 리워즈 회원 전용 패키지는 카드사 할인 중복 불가"
-   ],
-   "url": "https://www.shillahotels.com/ko/theshilla/seoul/offers/packageDetail.do?no=46921865"
-  },
-  {
-   "id": "hyatt-world-member-25off-2026",
-   "program": "other",
-   "brand": "World of Hyatt",
-   "title": "하얏트 월드 회원 최대 25% 할인",
-   "benefit": "정규 투숙 최대 25% 할인",
-   "kind": "할인",
-   "register": false,
-   "stayFrom": "2026-10-31",
-   "stayTo": "2027-04-30",
-   "endsAt": "2027-04-30",
-   "region": "전 세계 참여 호텔",
-   "points": [
-    "2026-10-31~2027-04-30 정규 투숙",
-    "회원 최대 25%, 비회원 최대 20%",
-    "약관 적용"
-   ],
-   "url": "https://world.hyatt.com/content/gp/ko/offers.html"
-  },
-  {
-   "id": "hyatt-explore-more-5000-per-5nights-2026",
-   "program": "other",
-   "brand": "Hyatt House · Hyatt Studios",
-   "title": "익스플로어 모어 — 5박마다 5,000 보너스 포인트",
-   "benefit": "5박당 5,000P · 최대 50,000P",
-   "kind": "포인트",
-   "register": true,
-   "stayFrom": null,
-   "stayTo": "2026-12-31",
-   "endsAt": "2026-12-31",
-   "region": "하얏트 하우스 · Hyatt Studios",
-   "points": [
-    "프로모션 등록 필요",
-    "2026-12-31까지 투숙 완료",
-    "5박 이상 정규 숙박마다 5,000P, 최대 50,000P"
-   ],
-   "url": "https://world.hyatt.com/content/gp/ko/offers.html"
-  },
-  {
-   "id": "accor-5000-reward-points-dec-2026",
-   "program": "accor",
-   "brand": "ALL Accor",
-   "title": "숙박 1회 5,000 리워드 포인트",
-   "benefit": "숙박 완료 후 5,000 리워드 포인트(약 100유로)",
-   "kind": "포인트",
-   "register": true,
-   "bookBy": "2026-12-20",
-   "stayFrom": "2026-12-06",
-   "stayTo": "2027-01-22",
-   "endsAt": "2027-01-22",
-   "region": "전 세계 참여 호텔",
-   "points": [
-    "초대받은 회원 대상. 오퍼 페이지 '혜택 활성화'로 등록(12-20 23:59 중부유럽시간)",
-    "최소 숙박 없음. 회원 1인 1회, 등록 뒤 예약해 처음 마친 투숙만",
-    "ALL.accor.com·ALL 앱 직접 예약만. 여행사·OTA 예약 제외",
-    "포인트로 일부라도 결제한 숙박 제외, 체크아웃 후 10일 안에 적립"
-   ],
-   "url": "https://all.accor.com/a/ko/offers/50m-loyalty-reward-points.html"
-  },
-  {
-   "id": "accor-ennismore-bonus-points-2026",
-   "program": "accor",
-   "brand": "ALL Accor",
-   "title": "엔니스모어 호텔 포인트 2배·3배",
-   "benefit": "1~2박 리워드 포인트 2배, 3박 이상 3배(회원 1인 1회)",
-   "kind": "포인트",
-   "register": true,
-   "bookBy": "2026-12-27",
-   "stayFrom": "2026-12-08",
-   "stayTo": "2027-02-28",
-   "endsAt": "2027-02-28",
-   "region": "전 세계 엔니스모어 참여 호텔",
-   "points": [
-    "오퍼 페이지 '혜택 활성화'로 등록(12-27 23:59 중부유럽시간), 등록 뒤 예약한 숙박만",
-    "회원 1인 1회, 등록 뒤 예약해 처음 마친 투숙만. ALL Accor+ Explorer는 1~7박 3배",
-    "ALL.accor.com·ALL 앱·아코르 예약센터 직접 예약만, 여행사·OTA 제외",
-    "라이프스타일·올인클루시브 참여 호텔(목록 PDF), 체크아웃 후 10일 안에 적립"
-   ],
-   "url": "https://all.accor.com/a/ko/offers/ennismore-bonus-points-offer.html"
-  },
-  {
-   "id": "accor-2x-stay-dine-festive-2026",
-   "program": "accor",
-   "brand": "ALL Accor",
-   "title": "2박 이상 숙박·다이닝 포인트 2배",
-   "benefit": "2박 이상 숙박과 레스토랑·바 결제 리워드 포인트 2배",
-   "kind": "포인트",
-   "register": true,
-   "bookBy": "2026-12-13",
-   "stayFrom": "2026-10-27",
-   "stayTo": "2027-03-31",
-   "endsAt": "2027-03-31",
-   "region": "아시아태평양·중동·아프리카",
-   "points": [
-    "같은 호텔 2박 이상 연속 숙박만 2배, 적립은 클래식 등급 기준",
-    "다이닝은 2026-12-13까지 1유로 이상 직접 결제, 객실 청구·배달앱 제외",
-    "한국 포함. 중국·홍콩·마카오·대만은 대상 국가 아님, OTA·단체 예약 제외",
-    "여러 오퍼가 겹치면 가장 유리한 하나만 적용, 체크아웃 후 10일 내 적립"
-   ],
-   "url": "https://all.accor.com/a/ko/loyalty-program/promotions-offers/meapac-bonus-points-offer.html"
-  },
-  {
-   "id": "hyatt-delta-elite-night-2026",
-   "program": "other",
-   "brand": "World of Hyatt",
-   "title": "델타 마일리지 연동 시 1박 추가 적립",
-   "benefit": "계정 연결 후 첫 정규 투숙에 등급 반영 1박 추가",
-   "kind": "포인트",
-   "register": false,
-   "stayFrom": null,
-   "stayTo": "2026-12-31",
-   "endsAt": "2026-12-31",
-   "region": "전 세계 하얏트",
-   "points": [
-    "하얏트 월드 계정과 델타 스카이마일스 계정을 연결해야 함",
-    "2026-12-31까지 완료한 첫 정규 투숙 1회에 등급 반영 1박 추가",
-    "추가 크레딧은 등급 산정에만 쓰이고 포인트 적립과는 별개"
-   ],
-   "url": "https://world.hyatt.com/content/gp/ko/offers.html"
-  },
-  {
-   "id": "ihg-cyber-sale-2026",
-   "program": "ihg",
-   "brand": "IHG One Rewards",
-   "title": "사이버 세일 최대 30% 할인",
-   "benefit": "회원 최대 30% 할인, 비회원 20% 할인",
-   "kind": "할인",
-   "register": false,
-   "stayFrom": "2026-12-08",
-   "stayTo": "2027-04-30",
-   "endsAt": "2027-04-30",
-   "region": "동아시아·중동·아프리카 등",
-   "points": [
-    "예약 2026-12-04~12-15, 투숙 2026-12-08~2027-04-30",
-    "한국 등 동아시아는 회원 30%, 미주는 회원 25%",
-    "일본·중국·인도·유럽 호텔은 이번 예약 기간 대상 제외",
-    "베스트 플렉시블 요금에서 할인, 세금·수수료 제외",
-    "체크인 4일 전까지 예약, 예약 시 1박분 환불 불가 예약금 결제"
-   ],
-   "url": "https://www.ihg.com/content/us/en/deals/hotel-offers/cybersale"
-  },
-  {
-   "id": "signiel-seoul-festive-cheer-2026",
-   "program": "other",
-   "brand": "시그니엘 서울",
-   "title": "페스티브 치어 크리스마스 패키지",
-   "benefit": "객실 + 크리스마스마켓 패스트패스 2매 + 크래커",
-   "kind": "서울 패키지",
-   "register": false,
-   "stayFrom": "2026-11-19",
-   "stayTo": "2027-01-03",
-   "endsAt": "2027-01-03",
-   "region": "시그니엘 서울(잠실)",
-   "points": [
-    "예약 2026-11-16~2027-01-02, 투숙 2026-11-19~2027-01-03",
-    "675,180원부터, 객실·날짜별 요금 차등",
-    "2026 롯데타운 크리스마스마켓 패스트패스 2매·회전목마·크래커 1개",
-    "롯데월드 어드벤처 매직패스 3회 결합 상품은 별도 요금",
-    "미취학 아동은 크리스마스마켓 무료 입장, 티켓은 투숙 인원만"
-   ],
-   "url": "https://app.lottehotel.com/seoul-signiel/ko/offers/packages/261116/festive_cheer_2026"
-  },
-  {
-   "id": "westin-josun-royal-festive-splendor-2026",
-   "program": "marriott",
-   "brand": "Westin",
-   "title": "로열 페스티브 스플렌더 스위트 패키지",
-   "benefit": "스위트 + 미니트리·슈톨렌·인룸다이닝·아리아 조식",
-   "kind": "서울 패키지",
-   "register": false,
-   "stayFrom": "2026-12-18",
-   "stayTo": "2026-12-31",
-   "endsAt": "2026-12-31",
-   "region": "서울(웨스틴 조선 서울)",
-   "points": [
-    "판매·투숙 2026-12-18~12-31, 주니어 스위트 1,064,800원부터",
-    "미니트리·오리지널 슈톨렌·인룸 다이닝 세트 공통 제공",
-    "주니어 스위트는 모엣 샹동 파우치와 아리아 2인 조식 포함",
-    "이그제큐티브 스위트는 성인 3인까지 추가 요금 없음"
-   ],
-   "url": "https://www.marriott.com/offers/the-royal-festive-splendor-heart-of-seoul-OFF-260003/selwi-the-westin-josun-seoul"
-  },
-  {
-   "id": "shilla-jeju-joyful-christmas-2026",
-   "program": "other",
-   "brand": "제주신라호텔",
-   "title": "조이풀 크리스마스 패키지",
-   "benefit": "조식·중식 3인 + 산타 이벤트 + 키즈 프로그램",
-   "kind": "기타",
-   "register": false,
-   "stayFrom": "2026-12-23",
-   "stayTo": "2026-12-26",
-   "endsAt": "2026-12-26",
-   "region": "제주신라호텔",
-   "points": [
-    "투숙 2026-12-23~12-26, 451,000원부터",
-    "조식 또는 중식 3인(성인 2·어린이 1) 포함",
-    "밋 더 산타·윈터 신라베어 1개, G.A.O. 키즈 프로그램 1인"
-   ],
-   "url": "https://www.shillahotels.com/ko/shillahotels/hub/offers/eventDetail.do?no=6014"
-  },
-  {
-   "id": "shilla-monogram-gangneung-color-your-holiday-2026",
-   "program": "other",
-   "brand": "신라모노그램 강릉",
-   "title": "컬러 유어 홀리데이 레지던스 패키지",
-   "benefit": "다이닝 M 조식 2인 + 컬러링북 + 베어 케이크 교환권",
-   "kind": "기타",
-   "register": false,
-   "stayFrom": "2026-12-01",
-   "stayTo": "2027-01-31",
-   "endsAt": "2027-01-31",
-   "region": "신라모노그램 강릉",
-   "points": [
-    "투숙 2026-12-01~2027-01-31, 236,120원부터",
-    "다이닝 M 조식 2인, 신라모노그램 컬러링북 1세트",
-    "신라베어 케이크 교환권 1매"
-   ],
-   "url": "https://www.shillahotels.com/ko/shillahotels/hub/offers/eventDetail.do?no=6014"
-  },
-  {
-   "id": "accor-meeting-2x-points-2026",
-   "program": "accor",
-   "brand": "ALL Accor",
-   "title": "미팅·이벤트 2배 리워드 포인트",
-   "benefit": "행사 비용 리워드 포인트 2배(행사당 최대 50,000P)",
-   "kind": "포인트",
-   "register": true,
-   "stayFrom": null,
-   "stayTo": null,
-   "endsAt": "2027-05-31",
-   "region": "아시아·태평양·중동·아프리카",
-   "points": [
-    "등록 뒤 2027-05-31까지 예약·개최·결제 완료한 행사만, 한국 참여",
-    "비즈니스 행사는 최대 숙박일 객실 8개 이상, 사적 행사는 8명 이상+식음료",
-    "식음료만 예약한 행사·포인트로 결제한 행사 제외, 다른 오퍼와 중복 안 됨",
-    "결제 완료 후 약 1개월 뒤 적립, 계약서에 포인트 받을 회원으로 기재"
-   ],
-   "url": "https://all.accor.com/a/ko/loyalty-program/promotions-offers/meapac-meetings-bonus.html"
-  },
-  {
-   "id": "hilton-hilton-sale-2026apac",
-   "program": "hilton",
-   "brand": "Hilton",
-   "title": "The Hilton Sale — 아시아·태평양 세일",
-   "benefit": "BAR 20% 할인, 힐튼 아너스 회원 25%",
-   "kind": "할인",
-   "register": false,
-   "stayFrom": "2026-11-25",
-   "stayTo": "2027-06-30",
-   "endsAt": "2027-06-30",
-   "region": "아시아·태평양(일본·한국·괌 포함)",
-   "points": [
-    "예약 2026-11-18~2027-01-12",
-    "숙박 2026-11-25~2027-06-30",
-    "최소 7일 전 예약·2박 이상",
-    "아너스 회원은 한국·일본·괌 프리세일(2026-11-11~17) 예약 가능",
-    "환불 불가·변경 불가, 예약 시 전액 결제"
-   ],
-   "url": "https://www.hilton.com/en/p/hilton-sale/"
-  },
-  {
-   "id": "josun-palace-royal-sweet-winter-2026",
-   "program": "marriott",
-   "brand": "조선 팰리스 서울 강남",
-   "title": "로열 스위트 윈터 패키지",
-   "benefit": "초콜릿·스파클링 와인에 조식·팰리스 딜라이트까지",
-   "kind": "서울 패키지",
-   "register": false,
-   "stayFrom": "2026-12-08",
-   "stayTo": "2027-01-18",
-   "endsAt": "2027-01-18",
-   "region": "서울 강남",
-   "points": [
-    "예약·투숙 2026-12-08~2027-01-18, 스테이트 객실 844,250원부터(세금 포함)",
-    "발로나 초콜릿 2구 세트와 나이팀버 스파클링 하프보틀 제공",
-    "객실 유형에 따라 콘스탄스 2인 조식·팰리스 딜라이트·사우나 이용권 포함",
-    "초콜릿·와인은 투숙 중 객실 제공 또는 체크인·체크아웃 시 수령 선택",
-    "조선 웰니스 클럽 실내 수영장·피트니스 이용 포함"
-   ],
-   "url": "https://www.marriott.com/ko/offers/a-royal-sweet-winter-off-267994/sellc-josun-palace-a-luxury-collection-hotel-seoul-gangnam"
-  },
-  {
-   "id": "grand-hyatt-seoul-winter-on-ice-2027",
-   "program": "other",
-   "brand": "그랜드 하얏트 서울",
-   "title": "윈터 온 아이스 패키지",
-   "benefit": "객실+조식+아이스링크 2인+핫초코 2잔",
-   "kind": "서울 패키지",
-   "register": false,
-   "stayFrom": "2026-12-04",
-   "stayTo": "2027-02-28",
-   "endsAt": "2027-02-28",
-   "region": "서울 남산",
-   "points": [
-    "야외 아이스링크 운영 2026-12-04~2027-02-28, 남산에서 서울 야경을 보며 스케이팅",
-    "객실·조식(등록 성인)·아이스링크 입장+렌탈 2인·핫초코 2잔·다이어리 1개 제공",
-    "패키지 포함 사항은 투숙당 1회 제공, 실내 수영장·피트니스 이용 포함",
-    "12-24·25·31은 아이스링크 예약 불가, 이벤트 티켓은 12-15부터 네이버 선착순",
-    "스케이트 지참 시 이용권 20% 추가 할인(이벤트 패키지 제외)"
-   ],
-   "url": "https://www.hyatt.com/grand-hyatt/ko-KR/selrs-grand-hyatt-seoul/offers"
-  },
-  {
-   "id": "shinhan-fourseasons-seoul-newyear-2027",
-   "program": "other",
-   "brand": "포시즌스 호텔 서울",
-   "title": "2027 신년 객실 프로모션",
-   "benefit": "디럭스 킹 주중 49만원~ · 사우나 2인·체크아웃 연장 포함",
-   "kind": "서울 패키지",
-   "register": false,
-   "stayFrom": "2027-01-04",
-   "stayTo": "2027-02-28",
-   "endsAt": "2027-02-28",
-   "region": "서울 종로",
-   "points": [
-    "예약 2026-12-08~선착순 80실 마감, 투숙 2027-01-04~02-28",
-    "신한 The PREMIER·ACE·BEST·CLASSIC·Platinum 카드 결제(BC·법인·선불 제외)",
-    "디럭스 킹 일~금 49만원·토·공휴일 58만원+(세금·봉사료 별도)",
-    "사우나 성인 2인 무료(15만원 상당)·오후 2시까지 체크아웃 연장·피트니스·수영장·골프존",
-    "유선(02-6388-5400) 예약 후 대상 카드 결제, 체크인 14일 전 15시까지 취소 무료"
-   ],
-   "url": "https://www.shinhancard.com/pconts/html/benefit/event/2015044_2239.html"
-  },
-  {
-   "id": "glad-2027-new-year",
-   "program": "other",
-   "brand": "글래드 호텔앤리조트",
-   "title": "2027 글래드 뉴이어 패키지",
-   "benefit": "객실 1박+'오롤리데이' 2027 다이어리 · 주중 132,700원~",
-   "kind": "기타",
-   "register": false,
-   "stayFrom": "2026-12-12",
-   "stayTo": "2027-03-31",
-   "endsAt": "2027-03-31",
-   "region": "서울 마포·여의도·강남·제주",
-   "points": [
-    "예약 2026-12-08~2027-03-31, 투숙 2026-12-12~2027-03-31",
-    "객실 1박에 '오롤리데이' 2027 다이어리 포함, 특전은 투숙 중 1회",
-    "주중(일~목) 제주 132,700·강남 146,300·여의도 148,500·마포 157,300원~",
-    "주말(금·토) 마포 236,500원~, 세금 포함·한정 판매로 조기 종료될 수 있음"
-   ],
-   "url": "https://www.glad-hotels.com/hub/package/get.do?packageSn=1182862"
-  },
-  {
-   "id": "accor-qatar-link-1000-2026",
-   "program": "accor",
-   "brand": "ALL Accor",
-   "title": "카타르항공 계정 연동 1,000 포인트",
-   "benefit": "ALL·카타르 프리빌리지 클럽 연동 후 숙박 시 1,000 리워드 포인트",
-   "kind": "포인트",
-   "register": true,
-   "bookBy": "2026-12-14",
-   "stayFrom": null,
-   "stayTo": "2027-02-01",
-   "endsAt": "2027-02-01",
-   "region": "참여 호텔",
-   "points": [
-    "2026-12-14까지 ALL과 카타르항공 프리빌리지 클럽 계정을 연동",
-    "2027-02-01까지 참여 호텔 숙박을 마쳐야 보너스 적립",
-    "이미 연동한 회원 포함 여부·적립 시기는 공식 페이지에 안 나옴"
-   ],
-   "url": "https://all.accor.com/a/en/loyalty-program/partners/offers/qrpc-bonus-offer.html"
-  },
-  {
-   "id": "accor-americas-2x-2026",
-   "program": "accor",
-   "brand": "ALL Accor",
-   "title": "미주 2박 이상 포인트 2배",
-   "benefit": "미주 참여 호텔 2박 이상 숙박 리워드 포인트 2배(최대 5회)",
-   "kind": "포인트",
-   "register": true,
-   "stayFrom": "2026-10-19",
-   "stayTo": "2026-12-31",
-   "endsAt": "2026-12-31",
-   "region": "미주(미국·캐나다·멕시코 등)",
-   "points": [
-    "등록 뒤 예약한 숙박만. 등록·예약·투숙 모두 2026-12-31까지",
-    "1회 2박 이상, 회원 1인 최대 5회",
-    "미국·캐나다·멕시코·카리브·파나마·브라질 참여 호텔"
-   ],
-   "url": "https://all.accor.com/a/en/offers/americas/all-reward-points-bonus.html"
-  },
-  {
-   "id": "lotte-resort-lucky-new-year-2027",
-   "program": "other",
-   "brand": "롯데리조트",
-   "title": "롯데리조트 럭키 뉴 이어 패키지",
-   "benefit": "연중 최대 할인 · 리조트 4곳(속초·부여·김해·아트빌라스 제주) 객실 특가",
-   "kind": "할인",
-   "register": false,
-   "stayFrom": "2026-12-18",
-   "stayTo": "2027-03-31",
-   "endsAt": "2027-03-31",
-   "bookBy": "2027-01-03",
-   "region": "국내",
-   "points": [
-    "예약 2026-12-14~2027-01-03, 투숙 2026-12-18~2027-03-31",
-    "롯데리조트 속초·부여, 롯데호텔앤리조트 김해, 아트빌라스 제주",
-    "요금은 날짜·객실별로 달라 공식 예약 화면에서 확인"
-   ],
-   "url": "https://resort.lottehotel.com/main/ko/package-event/package/list"
-  },
-  {
-   "id": "marriott-ac-seoul-geumjeong-winter-date-2027",
-   "program": "marriott",
-   "brand": "AC 호텔 서울 금정",
-   "title": "AC 윈터 데이트 패키지",
-   "benefit": "부야베스·와인 2잔·오페라박물관 2매·서울랜드 2매·오후 2시 체크아웃",
-   "kind": "서울 패키지",
-   "register": false,
-   "stayFrom": "2026-12-01",
-   "stayTo": "2027-02-28",
-   "endsAt": "2027-02-28",
-   "bookBy": "2027-02-28",
-   "region": "서울·군포",
-   "points": [
-    "예약 2026-11-26~2027-02-28, 투숙 2026-12-01~2027-02-28",
-    "박당 부야베스·갈릭 바게트와 와인 2잔, 추가 메뉴 20% 할인(AC 키친)",
-    "투숙당 오페라박물관 입장권 2매(사용기한 2027-06-01), 디럭스룸 이상 서울랜드 입장권 2매",
-    "프리미어·디럭스·코너 AC 스위트 대상, 오후 2시 레이트 체크아웃"
-   ],
-   "url": "https://www.marriott.com/ko/offers/ac-winter-date-off-265669/selga-ac-hotel-seoul-geumjeong"
-  },
-  {
-   "id": "marriott-aloft-seoul-myeongdong-festive-melody-2027",
-   "program": "marriott",
-   "brand": "알로프트 서울 명동",
-   "title": "페스티브 인 명동 멜로디 에디션",
-   "benefit": "미디어 파사드 전망 객실·시그니처 스노우볼·식음 20% 할인·오후 1시 체크아웃",
-   "kind": "서울 패키지",
-   "register": false,
-   "stayFrom": "2026-11-07",
-   "stayTo": "2027-01-31",
-   "endsAt": "2027-01-31",
-   "bookBy": "2026-12-31",
-   "region": "서울",
-   "points": [
-    "예약 2026-10-23~2026-12-31, 투숙 2026-11-07~2027-01-31",
-    "신세계스퀘어 미디어 파사드 전망 객실, 시즌 한정 스노우볼 1개(건전지 2개 포함)",
-    "누크·W XYZ 바 식음 20% 할인, 오후 1시 레이트 체크아웃(일~목 체크아웃·객실 상황에 따라)"
-   ],
-   "url": "https://www.marriott.com/ko/offers/festive-in-myeongdong-melody-edition-off-259542/selmo-aloft-seoul-myeongdong"
-  },
-  {
-   "id": "ihg-2x-2027q1",
-   "program": "ihg",
-   "brand": "IHG 호텔스앤리조트",
-   "title": "IHG 2X 포인트 — 2027년 1분기",
-   "benefit": "두 번째 투숙부터 모든 투숙 포인트 2배 · 상한 없음",
-   "kind": "포인트",
-   "register": true,
-   "stayFrom": "2027-01-01",
-   "stayTo": "2027-03-31",
-   "endsAt": "2027-03-31",
-   "bookBy": "2027-03-31",
-   "region": "글로벌",
-   "points": [
-    "사전 등록 2026-12-09~12-31, 이후에도 2027-03-31까지 등록 가능",
-    "투숙 2027-01-01~03-31 · 첫 투숙은 보너스 없음, 두 번째부터 2배",
-    "IHG 공식 채널(홈페이지·앱·호텔 직접) 예약만 인정 · 1박 US$30 초과",
-    "리워드 숙박·포인트+캐시·OTA 예약 제외 · 보너스 포인트는 엘리트 실적 미포함"
-   ],
-   "url": "https://www.ihg.com/content/us/en/deals/member-offers/2x27"
-  }
- ]
+  "updated": "2026-12-18",
+  "note": "체인 공식 프로모션 페이지와 약관을 확인해 요약했습니다. endsAt(마지막 투숙일 또는 예약 마감)이 지나면 화면에서 자동으로 숨깁니다.",
+  "events": [
+    {
+      "id": "hilton-more-points-to-play-2026",
+      "program": "hilton",
+      "brand": "Hilton Honors",
+      "title": "More Points to Play 보너스 포인트",
+      "benefit": "숙박 1회당 1,000P · 럭셔리·라이프스타일·리조트 3,000P",
+      "kind": "포인트",
+      "register": true,
+      "stayFrom": "2026-10-15",
+      "stayTo": "2026-12-31",
+      "endsAt": "2026-12-31",
+      "region": "전 세계 힐튼",
+      "points": [
+        "체크아웃 전에 프로모션 등록한 회원만 적립",
+        "1박 숙박도 1회로 인정되어 짧게 여러 번 묵을수록 유리",
+        "콘래드 서울은 럭셔리 브랜드라 3,000P 대상",
+        "보너스는 체크아웃 후 6~8주 안에 들어옴, 제3자 사이트 예약 제외"
+      ],
+      "url": "https://www.hilton.com/en/offers/"
+    },
+    {
+      "id": "ihg-4q-2x3x-2026",
+      "program": "ihg",
+      "brand": "IHG One Rewards",
+      "title": "4분기 포인트 2배·3배",
+      "benefit": "두 번째 숙박부터 포인트 2배 · 앱 예약은 3배",
+      "kind": "포인트",
+      "register": true,
+      "stayFrom": "2026-10-01",
+      "stayTo": "2026-12-31",
+      "endsAt": "2026-12-31",
+      "region": "전 세계 IHG",
+      "points": [
+        "등록 후 완료한 숙박만 인정, 첫 숙박은 보너스 없음",
+        "IHG 앱·위챗·라인으로 예약하면 3배, 그 외 직접 예약은 2배",
+        "1박 US$30 초과 요금만 대상, 적립 한도 없음",
+        "리워드 숙박·포인트+현금·제3자 예약 제외"
+      ],
+      "url": "https://www.ihg.com/content/kr/ko/offers"
+    },
+    {
+      "id": "accor-seoul-gangnam-cinema",
+      "program": "accor",
+      "brand": "ALL Accor",
+      "title": "이비스 스타일 앰배서더 서울 강남 시네마 스테이",
+      "benefit": "객실 + 식사 + 영화(모노플렉스) 패키지",
+      "kind": "서울 패키지",
+      "register": false,
+      "region": "서울 강남",
+      "points": [
+        "객실에 다이닝과 호텔 내 모노플렉스 영화 관람을 묶은 패키지",
+        "판매·투숙 기간과 가격은 예약 화면 기준"
+      ],
+      "url": "https://all.accor.com/a/ko/offers/meapac/hotel-offers/ibis-styles-seoul-gangnam-monoplex-cinema-stay.html"
+    },
+    {
+      "id": "accor-new-hotels-4x",
+      "program": "accor",
+      "brand": "ALL Accor",
+      "title": "신규 오픈 호텔 포인트 4배",
+      "benefit": "신규 오픈 참여 호텔 숙박 1회 리워드 포인트 4배",
+      "kind": "포인트",
+      "register": true,
+      "bookBy": "2027-01-17",
+      "stayFrom": "2026-11-23",
+      "stayTo": "2027-05-16",
+      "endsAt": "2027-05-16",
+      "region": "전 세계 신규 오픈 참여 호텔",
+      "points": [
+        "오퍼 페이지에서 등록한 뒤 예약한 숙박만, 최소 1박·회원 1인 1회",
+        "대상은 약관 4조 신규 호텔 목록뿐(60일마다 갱신), 12월 확인 때 한국 호텔 없음",
+        "공식 채널 직접 예약만. OTA·단체 예약·onefinestay 제외",
+        "클래식 등급 기준 기본 포인트 먼저 적립, 나머지 보너스는 따로 적립"
+      ],
+      "url": "https://all.accor.com/a/ko/offers/hotel-bookings-earn-x4-reward-points.html"
+    },
+    {
+      "id": "marriott-korea-packages",
+      "program": "marriott",
+      "brand": "Marriott Bonvoy",
+      "title": "국내 객실 특가 3종",
+      "benefit": "프리미엄 객실 2박 이상 · 10박 이상 장기 투숙 · 호캉스 패키지",
+      "kind": "서울 패키지",
+      "register": false,
+      "region": "서울 · 대전 · 대구 · 부산 · 제주",
+      "points": [
+        "프리미엄 객실 2박 이상 특가와 10박 이상 장기 투숙 특가",
+        "도시별 참여 호텔 호캉스 패키지",
+        "할인율·기간은 호텔·요금마다 달라 예약 화면에서 확인"
+      ],
+      "url": "https://www.marriott.com/ko/offers.mi"
+    },
+    {
+      "id": "shilla-santas-knock",
+      "program": "other",
+      "brand": "서울신라호텔",
+      "title": "Santa's Knock 크리스마스 패키지",
+      "benefit": "산타 객실 방문 + 베어 키링 + 호텔 크레딧 15만원",
+      "kind": "서울 패키지",
+      "register": false,
+      "stayFrom": "2026-12-18",
+      "stayTo": "2026-12-25",
+      "endsAt": "2026-12-25",
+      "region": "서울신라호텔",
+      "points": [
+        "예약 2026-11-17~12-23, 투숙 2026-12-18~12-25",
+        "리워즈 회원가 791,000원부터, 비회원가 826,000원부터",
+        "산타가 객실을 방문해 편지·선물 전달, 폴라로이드 촬영 포함",
+        "베어 키링 1박당 1개, 호텔 크레딧 15만원(객실 요금 사용 불가)",
+        "체크인 2일 전까지 예약, 리워즈 회원 전용 패키지는 카드사 할인 중복 불가"
+      ],
+      "url": "https://www.shillahotels.com/ko/theshilla/seoul/offers/packageDetail.do?no=46921865"
+    },
+    {
+      "id": "hyatt-world-member-25off-2026",
+      "program": "other",
+      "brand": "World of Hyatt",
+      "title": "하얏트 월드 회원 최대 25% 할인",
+      "benefit": "정규 투숙 최대 25% 할인",
+      "kind": "할인",
+      "register": false,
+      "stayFrom": "2026-10-31",
+      "stayTo": "2027-04-30",
+      "endsAt": "2027-04-30",
+      "region": "전 세계 참여 호텔",
+      "points": [
+        "2026-10-31~2027-04-30 정규 투숙",
+        "회원 최대 25%, 비회원 최대 20%",
+        "약관 적용"
+      ],
+      "url": "https://world.hyatt.com/content/gp/ko/offers.html"
+    },
+    {
+      "id": "hyatt-explore-more-5000-per-5nights-2026",
+      "program": "other",
+      "brand": "Hyatt House · Hyatt Studios",
+      "title": "익스플로어 모어 — 5박마다 5,000 보너스 포인트",
+      "benefit": "5박당 5,000P · 최대 50,000P",
+      "kind": "포인트",
+      "register": true,
+      "stayFrom": null,
+      "stayTo": "2026-12-31",
+      "endsAt": "2026-12-31",
+      "region": "하얏트 하우스 · Hyatt Studios",
+      "points": [
+        "프로모션 등록 필요",
+        "2026-12-31까지 투숙 완료",
+        "5박 이상 정규 숙박마다 5,000P, 최대 50,000P"
+      ],
+      "url": "https://world.hyatt.com/content/gp/ko/offers.html"
+    },
+    {
+      "id": "accor-5000-reward-points-dec-2026",
+      "program": "accor",
+      "brand": "ALL Accor",
+      "title": "숙박 1회 5,000 리워드 포인트",
+      "benefit": "숙박 완료 후 5,000 리워드 포인트(약 100유로)",
+      "kind": "포인트",
+      "register": true,
+      "bookBy": "2026-12-20",
+      "stayFrom": "2026-12-06",
+      "stayTo": "2027-01-22",
+      "endsAt": "2027-01-22",
+      "region": "전 세계 참여 호텔",
+      "points": [
+        "초대받은 회원 대상. 오퍼 페이지 '혜택 활성화'로 등록(12-20 23:59 중부유럽시간)",
+        "최소 숙박 없음. 회원 1인 1회, 등록 뒤 예약해 처음 마친 투숙만",
+        "ALL.accor.com·ALL 앱 직접 예약만. 여행사·OTA 예약 제외",
+        "포인트로 일부라도 결제한 숙박 제외, 체크아웃 후 10일 안에 적립"
+      ],
+      "url": "https://all.accor.com/a/ko/offers/50m-loyalty-reward-points.html"
+    },
+    {
+      "id": "accor-ennismore-bonus-points-2026",
+      "program": "accor",
+      "brand": "ALL Accor",
+      "title": "엔니스모어 호텔 포인트 2배·3배",
+      "benefit": "1~2박 리워드 포인트 2배, 3박 이상 3배(회원 1인 1회)",
+      "kind": "포인트",
+      "register": true,
+      "bookBy": "2026-12-27",
+      "stayFrom": "2026-12-08",
+      "stayTo": "2027-02-28",
+      "endsAt": "2027-02-28",
+      "region": "전 세계 엔니스모어 참여 호텔",
+      "points": [
+        "오퍼 페이지 '혜택 활성화'로 등록(12-27 23:59 중부유럽시간), 등록 뒤 예약한 숙박만",
+        "회원 1인 1회, 등록 뒤 예약해 처음 마친 투숙만. ALL Accor+ Explorer는 1~7박 3배",
+        "ALL.accor.com·ALL 앱·아코르 예약센터 직접 예약만, 여행사·OTA 제외",
+        "라이프스타일·올인클루시브 참여 호텔(목록 PDF), 체크아웃 후 10일 안에 적립"
+      ],
+      "url": "https://all.accor.com/a/ko/offers/ennismore-bonus-points-offer.html"
+    },
+    {
+      "id": "hyatt-delta-elite-night-2026",
+      "program": "other",
+      "brand": "World of Hyatt",
+      "title": "델타 마일리지 연동 시 1박 추가 적립",
+      "benefit": "계정 연결 후 첫 정규 투숙에 등급 반영 1박 추가",
+      "kind": "포인트",
+      "register": false,
+      "stayFrom": null,
+      "stayTo": "2026-12-31",
+      "endsAt": "2026-12-31",
+      "region": "전 세계 하얏트",
+      "points": [
+        "하얏트 월드 계정과 델타 스카이마일스 계정을 연결해야 함",
+        "2026-12-31까지 완료한 첫 정규 투숙 1회에 등급 반영 1박 추가",
+        "추가 크레딧은 등급 산정에만 쓰이고 포인트 적립과는 별개"
+      ],
+      "url": "https://world.hyatt.com/content/gp/ko/offers.html"
+    },
+    {
+      "id": "ihg-cyber-sale-2026",
+      "program": "ihg",
+      "brand": "IHG One Rewards",
+      "title": "사이버 세일 최대 30% 할인",
+      "benefit": "회원 최대 30% 할인, 비회원 20% 할인",
+      "kind": "할인",
+      "register": false,
+      "stayFrom": "2026-12-08",
+      "stayTo": "2027-04-30",
+      "endsAt": "2027-04-30",
+      "region": "동아시아·중동·아프리카 등",
+      "points": [
+        "예약 2026-12-04~12-15, 투숙 2026-12-08~2027-04-30",
+        "한국 등 동아시아는 회원 30%, 미주는 회원 25%",
+        "일본·중국·인도·유럽 호텔은 이번 예약 기간 대상 제외",
+        "베스트 플렉시블 요금에서 할인, 세금·수수료 제외",
+        "체크인 4일 전까지 예약, 예약 시 1박분 환불 불가 예약금 결제"
+      ],
+      "url": "https://www.ihg.com/content/us/en/deals/hotel-offers/cybersale"
+    },
+    {
+      "id": "signiel-seoul-festive-cheer-2026",
+      "program": "other",
+      "brand": "시그니엘 서울",
+      "title": "페스티브 치어 크리스마스 패키지",
+      "benefit": "객실 + 크리스마스마켓 패스트패스 2매 + 크래커",
+      "kind": "서울 패키지",
+      "register": false,
+      "stayFrom": "2026-11-19",
+      "stayTo": "2027-01-03",
+      "endsAt": "2027-01-03",
+      "region": "시그니엘 서울(잠실)",
+      "points": [
+        "예약 2026-11-16~2027-01-02, 투숙 2026-11-19~2027-01-03",
+        "675,180원부터, 객실·날짜별 요금 차등",
+        "2026 롯데타운 크리스마스마켓 패스트패스 2매·회전목마·크래커 1개",
+        "롯데월드 어드벤처 매직패스 3회 결합 상품은 별도 요금",
+        "미취학 아동은 크리스마스마켓 무료 입장, 티켓은 투숙 인원만"
+      ],
+      "url": "https://app.lottehotel.com/seoul-signiel/ko/offers/packages/261116/festive_cheer_2026"
+    },
+    {
+      "id": "westin-josun-royal-festive-splendor-2026",
+      "program": "marriott",
+      "brand": "Westin",
+      "title": "로열 페스티브 스플렌더 스위트 패키지",
+      "benefit": "스위트 + 미니트리·슈톨렌·인룸다이닝·아리아 조식",
+      "kind": "서울 패키지",
+      "register": false,
+      "stayFrom": "2026-12-18",
+      "stayTo": "2026-12-31",
+      "endsAt": "2026-12-31",
+      "region": "서울(웨스틴 조선 서울)",
+      "points": [
+        "판매·투숙 2026-12-18~12-31, 주니어 스위트 1,064,800원부터",
+        "미니트리·오리지널 슈톨렌·인룸 다이닝 세트 공통 제공",
+        "주니어 스위트는 모엣 샹동 파우치와 아리아 2인 조식 포함",
+        "이그제큐티브 스위트는 성인 3인까지 추가 요금 없음"
+      ],
+      "url": "https://www.marriott.com/offers/the-royal-festive-splendor-heart-of-seoul-OFF-260003/selwi-the-westin-josun-seoul"
+    },
+    {
+      "id": "shilla-jeju-joyful-christmas-2026",
+      "program": "other",
+      "brand": "제주신라호텔",
+      "title": "조이풀 크리스마스 패키지",
+      "benefit": "조식·중식 3인 + 산타 이벤트 + 키즈 프로그램",
+      "kind": "기타",
+      "register": false,
+      "stayFrom": "2026-12-23",
+      "stayTo": "2026-12-26",
+      "endsAt": "2026-12-26",
+      "region": "제주신라호텔",
+      "points": [
+        "투숙 2026-12-23~12-26, 451,000원부터",
+        "조식 또는 중식 3인(성인 2·어린이 1) 포함",
+        "밋 더 산타·윈터 신라베어 1개, G.A.O. 키즈 프로그램 1인"
+      ],
+      "url": "https://www.shillahotels.com/ko/shillahotels/hub/offers/eventDetail.do?no=6014"
+    },
+    {
+      "id": "shilla-monogram-gangneung-color-your-holiday-2026",
+      "program": "other",
+      "brand": "신라모노그램 강릉",
+      "title": "컬러 유어 홀리데이 레지던스 패키지",
+      "benefit": "다이닝 M 조식 2인 + 컬러링북 + 베어 케이크 교환권",
+      "kind": "기타",
+      "register": false,
+      "stayFrom": "2026-12-01",
+      "stayTo": "2027-01-31",
+      "endsAt": "2027-01-31",
+      "region": "신라모노그램 강릉",
+      "points": [
+        "투숙 2026-12-01~2027-01-31, 236,120원부터",
+        "다이닝 M 조식 2인, 신라모노그램 컬러링북 1세트",
+        "신라베어 케이크 교환권 1매"
+      ],
+      "url": "https://www.shillahotels.com/ko/shillahotels/hub/offers/eventDetail.do?no=6014"
+    },
+    {
+      "id": "accor-meeting-2x-points-2026",
+      "program": "accor",
+      "brand": "ALL Accor",
+      "title": "미팅·이벤트 2배 리워드 포인트",
+      "benefit": "행사 비용 리워드 포인트 2배(행사당 최대 50,000P)",
+      "kind": "포인트",
+      "register": true,
+      "stayFrom": null,
+      "stayTo": null,
+      "endsAt": "2027-05-31",
+      "region": "아시아·태평양·중동·아프리카",
+      "points": [
+        "등록 뒤 2027-05-31까지 예약·개최·결제 완료한 행사만, 한국 참여",
+        "비즈니스 행사는 최대 숙박일 객실 8개 이상, 사적 행사는 8명 이상+식음료",
+        "식음료만 예약한 행사·포인트로 결제한 행사 제외, 다른 오퍼와 중복 안 됨",
+        "결제 완료 후 약 1개월 뒤 적립, 계약서에 포인트 받을 회원으로 기재"
+      ],
+      "url": "https://all.accor.com/a/ko/loyalty-program/promotions-offers/meapac-meetings-bonus.html"
+    },
+    {
+      "id": "hilton-hilton-sale-2026apac",
+      "program": "hilton",
+      "brand": "Hilton",
+      "title": "The Hilton Sale — 아시아·태평양 세일",
+      "benefit": "BAR 20% 할인, 힐튼 아너스 회원 25%",
+      "kind": "할인",
+      "register": false,
+      "stayFrom": "2026-11-25",
+      "stayTo": "2027-06-30",
+      "endsAt": "2027-06-30",
+      "region": "아시아·태평양(일본·한국·괌 포함)",
+      "points": [
+        "예약 2026-11-18~2027-01-12",
+        "숙박 2026-11-25~2027-06-30",
+        "최소 7일 전 예약·2박 이상",
+        "아너스 회원은 한국·일본·괌 프리세일(2026-11-11~17) 예약 가능",
+        "환불 불가·변경 불가, 예약 시 전액 결제"
+      ],
+      "url": "https://www.hilton.com/en/p/hilton-sale/"
+    },
+    {
+      "id": "josun-palace-royal-sweet-winter-2026",
+      "program": "marriott",
+      "brand": "조선 팰리스 서울 강남",
+      "title": "로열 스위트 윈터 패키지",
+      "benefit": "초콜릿·스파클링 와인에 조식·팰리스 딜라이트까지",
+      "kind": "서울 패키지",
+      "register": false,
+      "stayFrom": "2026-12-08",
+      "stayTo": "2027-01-18",
+      "endsAt": "2027-01-18",
+      "region": "서울 강남",
+      "points": [
+        "예약·투숙 2026-12-08~2027-01-18, 스테이트 객실 844,250원부터(세금 포함)",
+        "발로나 초콜릿 2구 세트와 나이팀버 스파클링 하프보틀 제공",
+        "객실 유형에 따라 콘스탄스 2인 조식·팰리스 딜라이트·사우나 이용권 포함",
+        "초콜릿·와인은 투숙 중 객실 제공 또는 체크인·체크아웃 시 수령 선택",
+        "조선 웰니스 클럽 실내 수영장·피트니스 이용 포함"
+      ],
+      "url": "https://www.marriott.com/ko/offers/a-royal-sweet-winter-off-267994/sellc-josun-palace-a-luxury-collection-hotel-seoul-gangnam"
+    },
+    {
+      "id": "grand-hyatt-seoul-winter-on-ice-2027",
+      "program": "other",
+      "brand": "그랜드 하얏트 서울",
+      "title": "윈터 온 아이스 패키지",
+      "benefit": "객실+조식+아이스링크 2인+핫초코 2잔",
+      "kind": "서울 패키지",
+      "register": false,
+      "stayFrom": "2026-12-04",
+      "stayTo": "2027-02-28",
+      "endsAt": "2027-02-28",
+      "region": "서울 남산",
+      "points": [
+        "야외 아이스링크 운영 2026-12-04~2027-02-28, 남산에서 서울 야경을 보며 스케이팅",
+        "객실·조식(등록 성인)·아이스링크 입장+렌탈 2인·핫초코 2잔·다이어리 1개 제공",
+        "패키지 포함 사항은 투숙당 1회 제공, 실내 수영장·피트니스 이용 포함",
+        "12-24·25·31은 아이스링크 예약 불가, 이벤트 티켓은 12-15부터 네이버 선착순",
+        "스케이트 지참 시 이용권 20% 추가 할인(이벤트 패키지 제외)"
+      ],
+      "url": "https://www.hyatt.com/grand-hyatt/ko-KR/selrs-grand-hyatt-seoul/offers"
+    },
+    {
+      "id": "shinhan-fourseasons-seoul-newyear-2027",
+      "program": "other",
+      "brand": "포시즌스 호텔 서울",
+      "title": "2027 신년 객실 프로모션",
+      "benefit": "디럭스 킹 주중 49만원~ · 사우나 2인·체크아웃 연장 포함",
+      "kind": "서울 패키지",
+      "register": false,
+      "stayFrom": "2027-01-04",
+      "stayTo": "2027-02-28",
+      "endsAt": "2027-02-28",
+      "region": "서울 종로",
+      "points": [
+        "예약 2026-12-08~선착순 80실 마감, 투숙 2027-01-04~02-28",
+        "신한 The PREMIER·ACE·BEST·CLASSIC·Platinum 카드 결제(BC·법인·선불 제외)",
+        "디럭스 킹 일~금 49만원·토·공휴일 58만원+(세금·봉사료 별도)",
+        "사우나 성인 2인 무료(15만원 상당)·오후 2시까지 체크아웃 연장·피트니스·수영장·골프존",
+        "유선(02-6388-5400) 예약 후 대상 카드 결제, 체크인 14일 전 15시까지 취소 무료"
+      ],
+      "url": "https://www.shinhancard.com/pconts/html/benefit/event/2015044_2239.html"
+    },
+    {
+      "id": "glad-2027-new-year",
+      "program": "other",
+      "brand": "글래드 호텔앤리조트",
+      "title": "2027 글래드 뉴이어 패키지",
+      "benefit": "객실 1박+'오롤리데이' 2027 다이어리 · 주중 132,700원~",
+      "kind": "기타",
+      "register": false,
+      "stayFrom": "2026-12-12",
+      "stayTo": "2027-03-31",
+      "endsAt": "2027-03-31",
+      "region": "서울 마포·여의도·강남·제주",
+      "points": [
+        "예약 2026-12-08~2027-03-31, 투숙 2026-12-12~2027-03-31",
+        "객실 1박에 '오롤리데이' 2027 다이어리 포함, 특전은 투숙 중 1회",
+        "주중(일~목) 제주 132,700·강남 146,300·여의도 148,500·마포 157,300원~",
+        "주말(금·토) 마포 236,500원~, 세금 포함·한정 판매로 조기 종료될 수 있음"
+      ],
+      "url": "https://www.glad-hotels.com/hub/package/get.do?packageSn=1182862"
+    },
+    {
+      "id": "accor-americas-2x-2026",
+      "program": "accor",
+      "brand": "ALL Accor",
+      "title": "미주 2박 이상 포인트 2배",
+      "benefit": "미주 참여 호텔 2박 이상 숙박 리워드 포인트 2배(최대 5회)",
+      "kind": "포인트",
+      "register": true,
+      "stayFrom": "2026-10-19",
+      "stayTo": "2026-12-31",
+      "endsAt": "2026-12-31",
+      "region": "미주(미국·캐나다·멕시코 등)",
+      "points": [
+        "등록 뒤 예약한 숙박만. 등록·예약·투숙 모두 2026-12-31까지",
+        "1회 2박 이상, 회원 1인 최대 5회",
+        "미국·캐나다·멕시코·카리브·파나마·브라질 참여 호텔"
+      ],
+      "url": "https://all.accor.com/a/en/offers/americas/all-reward-points-bonus.html"
+    },
+    {
+      "id": "lotte-resort-lucky-new-year-2027",
+      "program": "other",
+      "brand": "롯데리조트",
+      "title": "롯데리조트 럭키 뉴 이어 패키지",
+      "benefit": "연중 최대 할인 · 리조트 4곳(속초·부여·김해·아트빌라스 제주) 객실 특가",
+      "kind": "할인",
+      "register": false,
+      "stayFrom": "2026-12-18",
+      "stayTo": "2027-03-31",
+      "endsAt": "2027-03-31",
+      "bookBy": "2027-01-03",
+      "region": "국내",
+      "points": [
+        "예약 2026-12-14~2027-01-03, 투숙 2026-12-18~2027-03-31",
+        "롯데리조트 속초·부여, 롯데호텔앤리조트 김해, 아트빌라스 제주",
+        "요금은 날짜·객실별로 달라 공식 예약 화면에서 확인"
+      ],
+      "url": "https://resort.lottehotel.com/main/ko/package-event/package/list"
+    },
+    {
+      "id": "marriott-ac-seoul-geumjeong-winter-date-2027",
+      "program": "marriott",
+      "brand": "AC 호텔 서울 금정",
+      "title": "AC 윈터 데이트 패키지",
+      "benefit": "부야베스·와인 2잔·오페라박물관 2매·서울랜드 2매·오후 2시 체크아웃",
+      "kind": "서울 패키지",
+      "register": false,
+      "stayFrom": "2026-12-01",
+      "stayTo": "2027-02-28",
+      "endsAt": "2027-02-28",
+      "bookBy": "2027-02-28",
+      "region": "서울·군포",
+      "points": [
+        "예약 2026-11-26~2027-02-28, 투숙 2026-12-01~2027-02-28",
+        "박당 부야베스·갈릭 바게트와 와인 2잔, 추가 메뉴 20% 할인(AC 키친)",
+        "투숙당 오페라박물관 입장권 2매(사용기한 2027-06-01), 디럭스룸 이상 서울랜드 입장권 2매",
+        "프리미어·디럭스·코너 AC 스위트 대상, 오후 2시 레이트 체크아웃"
+      ],
+      "url": "https://www.marriott.com/ko/offers/ac-winter-date-off-265669/selga-ac-hotel-seoul-geumjeong"
+    },
+    {
+      "id": "marriott-aloft-seoul-myeongdong-festive-melody-2027",
+      "program": "marriott",
+      "brand": "알로프트 서울 명동",
+      "title": "페스티브 인 명동 멜로디 에디션",
+      "benefit": "미디어 파사드 전망 객실·시그니처 스노우볼·식음 20% 할인·오후 1시 체크아웃",
+      "kind": "서울 패키지",
+      "register": false,
+      "stayFrom": "2026-11-07",
+      "stayTo": "2027-01-31",
+      "endsAt": "2027-01-31",
+      "bookBy": "2026-12-31",
+      "region": "서울",
+      "points": [
+        "예약 2026-10-23~2026-12-31, 투숙 2026-11-07~2027-01-31",
+        "신세계스퀘어 미디어 파사드 전망 객실, 시즌 한정 스노우볼 1개(건전지 2개 포함)",
+        "누크·W XYZ 바 식음 20% 할인, 오후 1시 레이트 체크아웃(일~목 체크아웃·객실 상황에 따라)"
+      ],
+      "url": "https://www.marriott.com/ko/offers/festive-in-myeongdong-melody-edition-off-259542/selmo-aloft-seoul-myeongdong"
+    },
+    {
+      "id": "ihg-2x-2027q1",
+      "program": "ihg",
+      "brand": "IHG 호텔스앤리조트",
+      "title": "IHG 2X 포인트 — 2027년 1분기",
+      "benefit": "두 번째 투숙부터 모든 투숙 포인트 2배 · 상한 없음",
+      "kind": "포인트",
+      "register": true,
+      "stayFrom": "2027-01-01",
+      "stayTo": "2027-03-31",
+      "endsAt": "2027-03-31",
+      "bookBy": "2027-03-31",
+      "region": "글로벌",
+      "points": [
+        "사전 등록 2026-12-09~12-31, 이후에도 2027-03-31까지 등록 가능",
+        "투숙 2027-01-01~03-31 · 첫 투숙은 보너스 없음, 두 번째부터 2배",
+        "IHG 공식 채널(홈페이지·앱·호텔 직접) 예약만 인정 · 1박 US$30 초과",
+        "리워드 숙박·포인트+캐시·OTA 예약 제외 · 보너스 포인트는 엘리트 실적 미포함"
+      ],
+      "url": "https://www.ihg.com/content/us/en/deals/member-offers/2x27"
+    },
+    {
+      "id": "marriott-bonus-2night-2027",
+      "program": "marriott",
+      "brand": "Marriott Bonvoy",
+      "title": "2박 이상 투숙 시 최대 10,000 보너스 포인트",
+      "benefit": "브랜드별 투숙 1회 1,000~10,000 보너스 포인트",
+      "kind": "포인트",
+      "register": false,
+      "stayFrom": "2026-12-14",
+      "stayTo": "2027-03-03",
+      "endsAt": "2027-03-03",
+      "bookBy": "2027-02-28",
+      "region": "전 세계 참여 호텔",
+      "points": [
+        "본보이 회원 전용, 최소 2박, 브랜드별 투숙 1회 보너스",
+        "리츠칼튼·세인트레지스·JW·럭셔리컬렉션·W·에디션 10,000P",
+        "오토그래프·델타·르메르디앙·메리어트·르네상스·셰라톤·웨스틴 5,000P",
+        "AC·알로프트·코트야드·페어필드·포포인츠·모시·시티즌M 2,000P(그 외 1,000P)",
+        "예약 시 프로모션 코드 S2449, 투숙 2026-12-14~2027-03-03"
+      ],
+      "url": "https://www.marriott.com/offers/rewarding-hotel-getaways-OFF-262353"
+    },
+    {
+      "id": "hyatt-homes-hideaways-2x-2027",
+      "program": "other",
+      "brand": "Homes & Hideaways",
+      "title": "하얏트 홈즈 & 하이드어웨이스 2배 포인트",
+      "benefit": "2027-03-31까지 투숙 시 2배 포인트(등록 불필요)",
+      "kind": "포인트",
+      "register": false,
+      "stayFrom": "2026-12-02",
+      "stayTo": "2027-03-31",
+      "endsAt": "2027-03-31",
+      "region": "하얏트 홈즈 & 하이드어웨이스",
+      "points": [
+        "2026-12-02~2027-03-31 투숙 완료 시 2배 포인트",
+        "등록 불필요, 하얏트 직접 예약 채널로 예약·결제한 적격 요금만",
+        "프리나이트 어워드 숙박은 제외, 다른 프로모션과 중복 불가",
+        "월드 오브 하얏트 엘리트 추가 포인트는 별도"
+      ],
+      "url": "https://world.hyatt.com/content/gp/ko/offers.html"
+    }
+  ]
 }
